@@ -199,6 +199,18 @@ class ApiTests(unittest.TestCase):
         self.assertIn("Q_PW1", result["derived"])
         self.assertEqual(self.write("analyze", self.draft(facts={"A": True, "B": True})).json["warnings"], [])
 
+    def test_load_samples_analyzes_once(self):
+        sample = json.loads((Path(__file__).resolve().parent.parent / "samples" / "ho-so-mau.json").read_text(encoding="utf-8"))
+        self.write("import", {"sessions": sample["sessions"][:1]})  # một hồ sơ đã nhập nhưng chưa phân tích
+        first = self.write("samples", {}).json
+        self.assertEqual(first["samplesAdded"], 5)
+        self.assertEqual(len(first["devices"]), 3)
+        by_id = {s["id"]: s for s in first["sessions"]}
+        for item in sample["sessions"]:
+            self.assertEqual([c["id"] for c in by_id[item["id"]]["analysis"]["conclusions"]], item["expected"], item["id"])
+        again = self.write("samples", {}).json
+        self.assertEqual((again["samplesAdded"], len(again["sessions"])), (0, 5))
+
     def test_reset_rules_restores_catalog(self):
         self.write("rules/R1", method="delete")
         self.write("rules/R2", {"active": False}, method="patch")

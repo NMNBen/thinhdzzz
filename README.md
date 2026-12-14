@@ -114,7 +114,7 @@ dist/
   data.js                    Nguồn mệnh đề và luật
   catalog.js                 Nhóm, hướng dẫn, FAQ và nguồn tham khảo
 samples/
-  ho-so-mau.json             5 hồ sơ mẫu để nhập qua Cài đặt → Nhập dữ liệu (xem samples/README.md)
+  ho-so-mau.json             5 hồ sơ mẫu; nạp bằng Cài đặt → Nạp 5 hồ sơ mẫu (xem samples/README.md)
 scripts/
   export-knowledge.mjs        Xuất dữ liệu nguồn sang JSON cho Python
   validate-catalog.mjs       Kiểm tra toàn vẹn và đồng nhất dữ liệu
@@ -136,6 +136,7 @@ tests/
 | `POST /api/devices`, `PUT/DELETE /api/devices/<id>` | Quản lý thiết bị |
 | `POST /api/rules`, `PUT/PATCH/DELETE /api/rules/<id>` | Quản lý luật |
 | `POST /api/rules/reset` | Khôi phục tập luật mặc định cho không gian hiện tại |
+| `POST /api/samples` | Nạp và phân tích 5 hồ sơ mẫu trong `samples/ho-so-mau.json` |
 | `PUT /api/profile`, `PUT /api/draft` | Lưu hồ sơ và bản nháp |
 | `GET /api/export`, `POST /api/import` | Sao lưu và nhập JSON |
 

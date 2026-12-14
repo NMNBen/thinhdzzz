@@ -330,6 +330,30 @@ def create_app(test_config=None):
             db().execute("UPDATE workspaces SET draft=? WHERE id=?", (encode(fresh()), g.workspace))
         return jsonify(value), 201
 
+    @app.post("/api/samples")
+    def samples_load():
+        # Nạp samples/ho-so-mau.json và phân tích ngay bằng tập luật hiện tại của không gian.
+        with (ROOT / "samples" / "ho-so-mau.json").open(encoding="utf-8") as stream:
+            sample = json.load(stream)
+        added = 0
+        with db():
+            for device in sample["devices"]:
+                device = device_value(device)
+                if not document("devices", g.workspace, device["id"]):
+                    put_document("devices", g.workspace, device)
+            for item in sample["sessions"]:
+                existing = document("diagnoses", g.workspace, item["id"])
+                if existing and existing.get("analysis"):
+                    continue
+                value = draft_value({k: item[k] for k in ("type", "os", "group", "facts", "notes", "mode", "goal", "deviceId")} | {"name": item["deviceName"]})
+                put_document("diagnoses", g.workspace, {
+                    "id": item["id"], "date": item["date"], "deviceName": item["deviceName"], "deviceId": item["deviceId"],
+                    "type": value["type"], "os": value["os"], "group": value["group"], "facts": value["facts"],
+                    "notes": value["notes"], "mode": value["mode"], "goal": value["goal"],
+                    "status": "analyzed", "archived": False, "analysis": analyze(value)})
+                added += 1
+        return jsonify(dict(snapshot(), samplesAdded=added))
+
     @app.patch("/api/sessions/<session_id>")
     def session_archive(session_id):
         data = payload()

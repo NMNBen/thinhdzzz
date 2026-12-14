@@ -218,7 +218,7 @@ Hai điểm cần nói rõ khi bảo vệ:
 
 | Lệnh | Nội dung |
 |---|---|
-| `python -m unittest discover -s tests -v` | 37 test: logic suy diễn, khung K1–K7, API, phân tách phiên, nhập/xuất, hồ sơ mẫu |
+| `python -m unittest discover -s tests -v` | 38 test: logic suy diễn, khung K1–K7, API, phân tách phiên, nhập/xuất, hồ sơ mẫu |
 | `npm run check` | Kiểm tra cú pháp JS, toàn vẹn tri thức và khung cố định |
 
 Kịch bản test cố định chạy cho **từng nhóm**:
@@ -228,7 +228,7 @@ Kịch bản test cố định chạy cho **từng nhóm**:
 - Bỏ trống hết thì suy diễn lùi báo "chưa đủ dữ kiện" và chỉ hỏi câu thuộc nhóm.
 - Mỗi luật kích hoạt được với dữ kiện tối thiểu, và hai thuật toán cho cùng kết quả.
 
-**Hồ sơ mẫu** (`samples/ho-so-mau.json`, nạp qua *Cài đặt → Nhập dữ liệu*):
+**Hồ sơ mẫu** (`samples/ho-so-mau.json`, nạp bằng nút *Cài đặt → Nạp 5 hồ sơ mẫu*):
 
 | Hồ sơ | Nhóm | Suy diễn | Kết quả | Minh họa |
 |---|---|---|---|---|
@@ -404,12 +404,12 @@ Tri thức phụ thuộc chất lượng luật do người viết. Cảnh báo 
 ```powershell
 python -m pip install -r requirements.txt
 python app.py                              # mở http://127.0.0.1:5000
-python -m unittest discover -s tests -v    # 37 test
+python -m unittest discover -s tests -v    # 38 test
 ```
 
 Gợi ý kịch bản demo trong 5 phút:
 
-1. Nạp `samples/ho-so-mau.json`. Với mỗi hồ sơ nhập: *Kiểm tra lại thiết bị* → *Phân tích & lưu hồ sơ*.
+1. Vào *Cài đặt* → *Nạp 5 hồ sơ mẫu (đã phân tích)*; 5 hồ sơ hiện ngay trong *Lịch sử kiểm tra*.
 2. Mở hồ sơ 01 để minh họa chuỗi R1 → R2 và cây chứng minh.
 3. Mở hồ sơ 05 để minh họa suy diễn lùi: nhánh R12 bị chặn, R65 chứng minh thay.
 4. Vào quản lý luật, tắt R2, phân tích lại hồ sơ 01: F biến mất nhưng D vẫn còn.

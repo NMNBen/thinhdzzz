@@ -2,9 +2,9 @@
 
 `ho-so-mau.json` gồm 3 thiết bị và 5 hồ sơ kiểm tra đã trả lời đủ các câu hỏi, dùng để demo và kiểm thử.
 
-**Cách nạp:** chạy `python app.py` → **Cài đặt** → **Nhập dữ liệu** → chọn `samples/ho-so-mau.json`. Không cần chọn thay tập luật.
+**Cách nạp nhanh (khuyên dùng):** chạy `python app.py` → **Cài đặt** → **Nạp 5 hồ sơ mẫu (đã phân tích)**. Cả 5 hồ sơ được phân tích ngay bằng tập luật hiện tại và hiện trong **Lịch sử kiểm tra**. Bấm lại lần nữa cũng không tạo bản trùng.
 
-Hồ sơ nhập vào chưa có kết quả, vì ứng dụng không tin kết luận đi kèm file nhập. Mở một hồ sơ → **Kiểm tra lại thiết bị**: các câu trả lời được điền sẵn, đi tới bước 4 và bấm **Phân tích & lưu hồ sơ** để có kết quả.
+**Cách nạp thủ công:** **Cài đặt** → **Nhập dữ liệu từ bản sao** → chọn `samples/ho-so-mau.json`, không cần chọn thay tập luật. Hồ sơ nhập theo cách này chưa có kết quả, vì ứng dụng không tin kết luận đi kèm file nhập. Mở một hồ sơ → **Kiểm tra lại thiết bị**: các câu trả lời được điền sẵn, đi tới bước 4 và bấm **Phân tích & lưu hồ sơ**.
 
 | Hồ sơ | Thiết bị | Nhóm | Cách suy diễn | Trả lời "Có" (các câu còn lại là "Không") | Kết quả đúng | Luật áp dụng |
 |---|---|---|---|---|---|---|
