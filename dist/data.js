@@ -1,14 +1,14 @@
 // Tri thức quan sát và các giả thuyết; đồng bộ sang Python qua knowledge/catalog.json.
 export const propositions = [
-  { id: 'A', title: 'Máy có nguồn điện', description: 'Đèn nguồn sáng hoặc có dấu hiệu nhận điện.', group: 'power', icon: 'power' },
-  { id: 'B', title: 'Màn hình không hiển thị', description: 'Không thấy hình ảnh trên màn hình đang dùng sau khi bật máy.', group: 'display', icon: 'monitor' },
-  { id: 'C', title: 'Màn hình ngoài hiển thị bình thường', description: 'Có hình ảnh khi kết nối với một màn hình khác.', group: 'display', icon: 'external' },
-  { id: 'E', title: 'Hình ảnh thay đổi khi gập mở màn hình', description: 'Màn hình chớp, mất hình hoặc có hình ở một góc mở.', group: 'display', icon: 'laptop' },
-  { id: 'G', title: 'Quạt tản nhiệt hoạt động', description: 'Nghe tiếng quạt hoặc cảm nhận luồng gió từ máy.', group: 'power', icon: 'fan' },
-  { id: 'H', title: 'Máy nóng bất thường', description: 'Vỏ máy nóng nhiều ngay cả khi chỉ dùng tác vụ nhẹ.', group: 'performance', icon: 'thermometer' },
-  { id: 'I', title: 'Máy tự tắt trong khi sử dụng', description: 'Máy tắt đột ngột, không qua bước tắt hệ điều hành.', group: 'performance', icon: 'off' },
-  { id: 'J', title: 'Không thể kết nối Wi-Fi', description: 'Không tìm thấy mạng hoặc kết nối mạng không thành công.', group: 'network', icon: 'wifi' },
-  { id: 'K', title: 'Thiết bị khác vẫn truy cập mạng được', description: 'Điện thoại hoặc máy khác dùng cùng mạng bình thường.', group: 'network', icon: 'network' },
+  { id: 'A', title: 'Máy có nguồn điện', description: 'Đèn nguồn sáng hoặc có dấu hiệu nhận điện.', group: 'power', devices: ['laptop', 'desktop'], icon: 'power' },
+  { id: 'B', title: 'Màn hình không hiển thị', description: 'Không thấy hình ảnh trên màn hình đang dùng sau khi bật máy.', group: 'display', devices: ['laptop', 'desktop'], icon: 'monitor' },
+  { id: 'C', title: 'Màn hình ngoài hiển thị bình thường', description: 'Có hình ảnh khi kết nối với một màn hình khác.', group: 'display', devices: ['laptop', 'desktop'], icon: 'external' },
+  { id: 'E', title: 'Hình ảnh thay đổi khi gập mở màn hình', description: 'Màn hình chớp, mất hình hoặc có hình ở một góc mở.', group: 'display', devices: ['laptop'], icon: 'laptop' },
+  { id: 'G', title: 'Quạt tản nhiệt hoạt động', description: 'Nghe tiếng quạt hoặc cảm nhận luồng gió từ máy.', group: 'performance', devices: ['laptop', 'desktop'], icon: 'fan' },
+  { id: 'H', title: 'Máy nóng bất thường', description: 'Vỏ máy nóng nhiều ngay cả khi chỉ dùng tác vụ nhẹ.', group: 'performance', devices: ['laptop', 'desktop'], icon: 'thermometer' },
+  { id: 'I', title: 'Máy tự tắt trong khi sử dụng', description: 'Máy tắt đột ngột, không qua bước tắt hệ điều hành.', group: 'performance', devices: ['laptop', 'desktop'], icon: 'off' },
+  { id: 'J', title: 'Không thể kết nối Wi-Fi', description: 'Không tìm thấy mạng hoặc kết nối mạng không thành công.', group: 'network', devices: ['laptop', 'desktop'], icon: 'wifi' },
+  { id: 'K', title: 'Thiết bị khác vẫn truy cập mạng được', description: 'Điện thoại hoặc máy khác dùng cùng mạng bình thường.', group: 'network', devices: ['laptop', 'desktop'], icon: 'network' },
 ];
 
 export const conclusions = [
@@ -19,10 +19,10 @@ export const conclusions = [
 ];
 
 export const initialRules = [
-  { id: 'R1', conditions: ['A', 'B', 'C'], conclusion: 'D', name: 'Khoanh vùng cụm màn hình', group: 'display', active: true },
-  { id: 'R2', conditions: ['D', 'E'], conclusion: 'F', name: 'Kiểm tra cáp và đầu nối', group: 'display', active: true },
-  { id: 'R3', conditions: ['A', 'H', 'I'], conclusion: 'L', name: 'Khoanh vùng hệ thống tản nhiệt', group: 'performance', active: true },
-  { id: 'R4', conditions: ['J', 'K'], conclusion: 'M', name: 'Khoanh vùng kết nối trên thiết bị', group: 'network', active: true },
+  { id: 'R1', conditions: ['A', 'B', 'C'], conclusion: 'D', name: 'Khoanh vùng cụm màn hình', group: 'display', active: true, kind: 'core' },
+  { id: 'R2', conditions: ['D', 'E'], conclusion: 'F', name: 'Kiểm tra cáp và đầu nối', group: 'display', active: true, kind: 'core' },
+  { id: 'R3', conditions: ['G', 'H', 'I'], conclusion: 'L', name: 'Khoanh vùng hệ thống tản nhiệt', group: 'performance', active: true, kind: 'core' },
+  { id: 'R4', conditions: ['J', 'K'], conclusion: 'M', name: 'Khoanh vùng kết nối trên thiết bị', group: 'network', active: true, kind: 'core' },
 ];
 
 export const categories = [
@@ -185,11 +185,21 @@ const ruleSets = {
  camera:[[['CA1','CA2'],1], [['CA1','CA3'],2], [['CA1','CA4','CA7'],3], [['CA1','CA6'],4], [['CA1','CA5'],1]],
  printer:[[['PR1','PR7'],1], [['PR2','PR3'],2], [['PR1','PR5'],3], [['PR1','PR6'],4], [['PR1','PR4'],1]],
 };
-for(const [group,rows] of Object.entries(ruleSets))for(const [conditions,index] of rows){
+// Luật bổ sung độ phủ: mỗi câu hỏi của một nhóm phải được ít nhất một luật của chính nhóm đó sử dụng.
+// Đặt sau cùng để giữ nguyên mã R1–R64 đã có.
+const coverageRules = [
+ ['power',['I','PW6'],3],
+ ['battery',['PW6','BA5'],3],
+ ['startup',['SU1','PW7'],1],
+ ['audio',['AU6','AU8'],4],
+];
+const pushRule=(group,conditions,index)=>{
  const conclusion=`Q_${prefixes[group]}${index}`;
  initialRules.push({id:`R${initialRules.length+1}`,conditions,conclusion,name:conclusions.find(c=>c.id===conclusion).title,group,active:true,kind:'check-direction'});
-}
-initialRules.forEach(rule=>{rule.seedKey=`catalog-3:${rule.id}`;});
+};
+for(const [group,rows] of Object.entries(ruleSets))for(const [conditions,index] of rows)pushRule(group,conditions,index);
+for(const [group,conditions,index] of coverageRules)pushRule(group,conditions,index);
+initialRules.forEach(rule=>{rule.seedKey=`catalog-4:${rule.id}`;});
 Object.assign(conclusions.find(c=>c.id==='D'),{group:'display'});
 Object.assign(conclusions.find(c=>c.id==='F'),{group:'display'});
 Object.assign(conclusions.find(c=>c.id==='L'),{group:'performance'});

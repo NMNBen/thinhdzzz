@@ -1,0 +1,160 @@
+{
+  "version": 1,
+  "exportedAt": "2026-12-14T00:00:00+00:00",
+  "devices": [
+    {
+      "id": "mau-laptop-vanphong",
+      "name": "Laptop văn phòng",
+      "type": "laptop",
+      "os": "Windows 11"
+    },
+    {
+      "id": "mau-pc-phonglab",
+      "name": "PC phòng lab",
+      "type": "desktop",
+      "os": "Windows 10"
+    },
+    {
+      "id": "mau-macbook",
+      "name": "MacBook cá nhân",
+      "type": "laptop",
+      "os": "macOS"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "mau-hs-01",
+      "date": "2026-12-08T08:30:00+00:00",
+      "deviceName": "Laptop văn phòng",
+      "deviceId": "mau-laptop-vanphong",
+      "type": "laptop",
+      "os": "Windows 11",
+      "group": "display",
+      "facts": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "E": true,
+        "DS1": false,
+        "DS2": false,
+        "DS3": false,
+        "DS4": false,
+        "DS5": false,
+        "DS6": false
+      },
+      "notes": "Màn hình laptop đen sau khi bật, cắm màn hình ngoài thì lên hình. Gập mở nắp thì màn hình chớp.",
+      "mode": "forward",
+      "goal": "D",
+      "archived": false,
+      "expected": [
+        "D",
+        "F"
+      ]
+    },
+    {
+      "id": "mau-hs-02",
+      "date": "2026-12-09T02:15:00+00:00",
+      "deviceName": "PC phòng lab",
+      "deviceId": "mau-pc-phonglab",
+      "type": "desktop",
+      "os": "Windows 10",
+      "group": "network",
+      "facts": {
+        "J": true,
+        "K": true,
+        "NW1": false,
+        "NW2": false,
+        "NW3": false,
+        "NW4": true,
+        "NW5": false,
+        "NW6": false,
+        "NW7": false
+      },
+      "notes": "PC không vào Wi-Fi của phòng lab, điện thoại cùng mạng vẫn dùng bình thường; chuyển sang Wi-Fi khác thì vào được.",
+      "mode": "forward",
+      "goal": "D",
+      "archived": false,
+      "expected": [
+        "M",
+        "Q_NW4"
+      ]
+    },
+    {
+      "id": "mau-hs-03",
+      "date": "2026-12-10T06:45:00+00:00",
+      "deviceName": "Laptop văn phòng",
+      "deviceId": "mau-laptop-vanphong",
+      "type": "laptop",
+      "os": "Windows 11",
+      "group": "performance",
+      "facts": {
+        "H": true,
+        "G": true,
+        "I": true,
+        "PF1": true,
+        "PF2": false,
+        "PF3": false,
+        "PF4": true,
+        "PF5": false,
+        "PF6": true,
+        "PF7": false
+      },
+      "notes": "Máy nóng và tự tắt khi họp trực tuyến trên giường; quạt vẫn chạy, Task Manager cho thấy trình duyệt chiếm CPU cao.",
+      "mode": "forward",
+      "goal": "D",
+      "archived": false,
+      "expected": [
+        "L",
+        "Q_PF1",
+        "Q_PF3"
+      ]
+    },
+    {
+      "id": "mau-hs-04",
+      "date": "2026-12-11T13:20:00+00:00",
+      "deviceName": "MacBook cá nhân",
+      "deviceId": "mau-macbook",
+      "type": "laptop",
+      "os": "macOS",
+      "group": "audio",
+      "facts": {
+        "AU1": false,
+        "AU2": false,
+        "AU3": false,
+        "AU4": false,
+        "AU5": false,
+        "AU6": true,
+        "AU7": true,
+        "AU8": true
+      },
+      "notes": "Micro không thu tiếng trong ứng dụng họp, ghi âm bằng ứng dụng khác vẫn có tiếng.",
+      "mode": "forward",
+      "goal": "D",
+      "archived": false,
+      "expected": [
+        "Q_AU4"
+      ]
+    },
+    {
+      "id": "mau-hs-05",
+      "date": "2026-12-12T09:00:00+00:00",
+      "deviceName": "MacBook cá nhân",
+      "deviceId": "mau-macbook",
+      "type": "laptop",
+      "os": "macOS",
+      "group": "power",
+      "facts": {
+        "A": false,
+        "I": true,
+        "PW6": true
+      },
+      "notes": "Rút sạc là máy tắt ngay; lúc không cắm sạc thì không thấy đèn nguồn (A = Không).",
+      "mode": "backward",
+      "goal": "Q_PW3",
+      "archived": false,
+      "expected": [
+        "Q_PW3"
+      ]
+    }
+  ]
+}

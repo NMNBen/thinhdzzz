@@ -6,6 +6,10 @@
       "title": "Máy có nguồn điện",
       "description": "Đèn nguồn sáng hoặc có dấu hiệu nhận điện.",
       "group": "power",
+      "devices": [
+        "laptop",
+        "desktop"
+      ],
       "icon": "power"
     },
     {
@@ -13,6 +17,10 @@
       "title": "Màn hình không hiển thị",
       "description": "Không thấy hình ảnh trên màn hình đang dùng sau khi bật máy.",
       "group": "display",
+      "devices": [
+        "laptop",
+        "desktop"
+      ],
       "icon": "monitor"
     },
     {
@@ -20,6 +28,10 @@
       "title": "Màn hình ngoài hiển thị bình thường",
       "description": "Có hình ảnh khi kết nối với một màn hình khác.",
       "group": "display",
+      "devices": [
+        "laptop",
+        "desktop"
+      ],
       "icon": "external"
     },
     {
@@ -27,13 +39,20 @@
       "title": "Hình ảnh thay đổi khi gập mở màn hình",
       "description": "Màn hình chớp, mất hình hoặc có hình ở một góc mở.",
       "group": "display",
+      "devices": [
+        "laptop"
+      ],
       "icon": "laptop"
     },
     {
       "id": "G",
       "title": "Quạt tản nhiệt hoạt động",
       "description": "Nghe tiếng quạt hoặc cảm nhận luồng gió từ máy.",
-      "group": "power",
+      "group": "performance",
+      "devices": [
+        "laptop",
+        "desktop"
+      ],
       "icon": "fan"
     },
     {
@@ -41,6 +60,10 @@
       "title": "Máy nóng bất thường",
       "description": "Vỏ máy nóng nhiều ngay cả khi chỉ dùng tác vụ nhẹ.",
       "group": "performance",
+      "devices": [
+        "laptop",
+        "desktop"
+      ],
       "icon": "thermometer"
     },
     {
@@ -48,6 +71,10 @@
       "title": "Máy tự tắt trong khi sử dụng",
       "description": "Máy tắt đột ngột, không qua bước tắt hệ điều hành.",
       "group": "performance",
+      "devices": [
+        "laptop",
+        "desktop"
+      ],
       "icon": "off"
     },
     {
@@ -55,6 +82,10 @@
       "title": "Không thể kết nối Wi-Fi",
       "description": "Không tìm thấy mạng hoặc kết nối mạng không thành công.",
       "group": "network",
+      "devices": [
+        "laptop",
+        "desktop"
+      ],
       "icon": "wifi"
     },
     {
@@ -62,6 +93,10 @@
       "title": "Thiết bị khác vẫn truy cập mạng được",
       "description": "Điện thoại hoặc máy khác dùng cùng mạng bình thường.",
       "group": "network",
+      "devices": [
+        "laptop",
+        "desktop"
+      ],
       "icon": "network"
     },
     {
@@ -1188,7 +1223,8 @@
       "name": "Khoanh vùng cụm màn hình",
       "group": "display",
       "active": true,
-      "seedKey": "catalog-3:R1"
+      "kind": "core",
+      "seedKey": "catalog-4:R1"
     },
     {
       "id": "R2",
@@ -1200,12 +1236,13 @@
       "name": "Kiểm tra cáp và đầu nối",
       "group": "display",
       "active": true,
-      "seedKey": "catalog-3:R2"
+      "kind": "core",
+      "seedKey": "catalog-4:R2"
     },
     {
       "id": "R3",
       "conditions": [
-        "A",
+        "G",
         "H",
         "I"
       ],
@@ -1213,7 +1250,8 @@
       "name": "Khoanh vùng hệ thống tản nhiệt",
       "group": "performance",
       "active": true,
-      "seedKey": "catalog-3:R3"
+      "kind": "core",
+      "seedKey": "catalog-4:R3"
     },
     {
       "id": "R4",
@@ -1225,7 +1263,8 @@
       "name": "Khoanh vùng kết nối trên thiết bị",
       "group": "network",
       "active": true,
-      "seedKey": "catalog-3:R4"
+      "kind": "core",
+      "seedKey": "catalog-4:R4"
     },
     {
       "id": "R5",
@@ -1238,7 +1277,7 @@
       "group": "display",
       "active": true,
       "kind": "check-direction",
-      "seedKey": "catalog-3:R5"
+      "seedKey": "catalog-4:R5"
     },
     {
       "id": "R6",
@@ -1251,7 +1290,7 @@
       "group": "display",
       "active": true,
       "kind": "check-direction",
-      "seedKey": "catalog-3:R6"
+      "seedKey": "catalog-4:R6"
     },
     {
       "id": "R7",
@@ -1264,7 +1303,7 @@
       "group": "display",
       "active": true,
       "kind": "check-direction",
-      "seedKey": "catalog-3:R7"
+      "seedKey": "catalog-4:R7"
     },
     {
       "id": "R8",
@@ -1277,7 +1316,7 @@
       "group": "display",
       "active": true,
       "kind": "check-direction",
-      "seedKey": "catalog-3:R8"
+      "seedKey": "catalog-4:R8"
     },
     {
       "id": "R9",
@@ -1290,7 +1329,7 @@
       "group": "display",
       "active": true,
       "kind": "check-direction",
-      "seedKey": "catalog-3:R9"
+      "seedKey": "catalog-4:R9"
     },
     {
       "id": "R10",
@@ -1304,7 +1343,7 @@
       "group": "power",
       "active": true,
       "kind": "check-direction",
-      "seedKey": "catalog-3:R10"
+      "seedKey": "catalog-4:R10"
     },
     {
       "id": "R11",
@@ -1316,7 +1355,7 @@
       "group": "power",
       "active": true,
       "kind": "check-direction",
-      "seedKey": "catalog-3:R11"
+      "seedKey": "catalog-4:R11"
     },
     {
       "id": "R12",
@@ -1329,7 +1368,7 @@
       "group": "power",
       "active": true,
       "kind": "check-direction",
-      "seedKey": "catalog-3:R12"
+      "seedKey": "catalog-4:R12"
     },
     {
       "id": "R13",
@@ -1341,7 +1380,7 @@
       "group": "power",
       "active": true,
       "kind": "check-direction",
-      "seedKey": "catalog-3:R13"
+      "seedKey": "catalog-4:R13"
     },
     {
       "id": "R14",
@@ -1354,7 +1393,7 @@
       "group": "power",
       "active": true,
       "kind": "check-direction",
-      "seedKey": "catalog-3:R14"
+      "seedKey": "catalog-4:R14"
     },
     {
       "id": "R15",
@@ -1367,7 +1406,7 @@
       "group": "performance",
       "active": true,
       "kind": "check-direction",
-      "seedKey": "catalog-3:R15"
+      "seedKey": "catalog-4:R15"
     },
     {
       "id": "R16",
@@ -1380,7 +1419,7 @@
       "group": "performance",
       "active": true,
       "kind": "check-direction",
-      "seedKey": "catalog-3:R16"
+      "seedKey": "catalog-4:R16"
     },
     {
       "id": "R17",
@@ -1393,7 +1432,7 @@
       "group": "performance",
       "active": true,
       "kind": "check-direction",
-      "seedKey": "catalog-3:R17"
+      "seedKey": "catalog-4:R17"
     },
     {
       "id": "R18",
@@ -1406,7 +1445,7 @@
       "group": "performance",
       "active": true,
       "kind": "check-direction",
-      "seedKey": "catalog-3:R18"
+      "seedKey": "catalog-4:R18"
     },
     {
       "id": "R19",
@@ -1419,7 +1458,7 @@
       "group": "performance",
       "active": true,
       "kind": "check-direction",
-      "seedKey": "catalog-3:R19"
+      "seedKey": "catalog-4:R19"
     },
     {
       "id": "R20",
@@ -1432,7 +1471,7 @@
       "group": "network",
       "active": true,
       "kind": "check-direction",
-      "seedKey": "catalog-3:R20"
+      "seedKey": "catalog-4:R20"
     },
     {
       "id": "R21",
@@ -1445,7 +1484,7 @@
       "group": "network",
       "active": true,
       "kind": "check-direction",
-      "seedKey": "catalog-3:R21"
+      "seedKey": "catalog-4:R21"
     },
     {
       "id": "R22",
@@ -1458,7 +1497,7 @@
       "group": "network",
       "active": true,
       "kind": "check-direction",
-      "seedKey": "catalog-3:R22"
+      "seedKey": "catalog-4:R22"
     },
     {
       "id": "R23",
@@ -1472,7 +1511,7 @@
       "group": "network",
       "active": true,
       "kind": "check-direction",
-      "seedKey": "catalog-3:R23"
+      "seedKey": "catalog-4:R23"
     },
     {
       "id": "R24",
@@ -1485,7 +1524,7 @@
       "group": "network",
       "active": true,
       "kind": "check-direction",
-      "seedKey": "catalog-3:R24"
+      "seedKey": "catalog-4:R24"
     },
     {
       "id": "R25",
@@ -1499,7 +1538,7 @@
       "group": "battery",
       "active": true,
       "kind": "check-direction",
-      "seedKey": "catalog-3:R25"
+      "seedKey": "catalog-4:R25"
     },
     {
       "id": "R26",
@@ -1512,7 +1551,7 @@
       "group": "battery",
       "active": true,
       "kind": "check-direction",
-      "seedKey": "catalog-3:R26"
+      "seedKey": "catalog-4:R26"
     },
     {
       "id": "R27",
@@ -1525,7 +1564,7 @@
       "group": "battery",
       "active": true,
       "kind": "check-direction",
-      "seedKey": "catalog-3:R27"
+      "seedKey": "catalog-4:R27"
     },
     {
       "id": "R28",
@@ -1537,7 +1576,7 @@
       "group": "battery",
       "active": true,
       "kind": "check-direction",
-      "seedKey": "catalog-3:R28"
+      "seedKey": "catalog-4:R28"
     },
     {
       "id": "R29",
@@ -1550,7 +1589,7 @@
       "group": "battery",
       "active": true,
       "kind": "check-direction",
-      "seedKey": "catalog-3:R29"
+      "seedKey": "catalog-4:R29"
     },
     {
       "id": "R30",
@@ -1563,7 +1602,7 @@
       "group": "audio",
       "active": true,
       "kind": "check-direction",
-      "seedKey": "catalog-3:R30"
+      "seedKey": "catalog-4:R30"
     },
     {
       "id": "R31",
@@ -1576,7 +1615,7 @@
       "group": "audio",
       "active": true,
       "kind": "check-direction",
-      "seedKey": "catalog-3:R31"
+      "seedKey": "catalog-4:R31"
     },
     {
       "id": "R32",
@@ -1589,7 +1628,7 @@
       "group": "audio",
       "active": true,
       "kind": "check-direction",
-      "seedKey": "catalog-3:R32"
+      "seedKey": "catalog-4:R32"
     },
     {
       "id": "R33",
@@ -1602,7 +1641,7 @@
       "group": "audio",
       "active": true,
       "kind": "check-direction",
-      "seedKey": "catalog-3:R33"
+      "seedKey": "catalog-4:R33"
     },
     {
       "id": "R34",
@@ -1615,7 +1654,7 @@
       "group": "audio",
       "active": true,
       "kind": "check-direction",
-      "seedKey": "catalog-3:R34"
+      "seedKey": "catalog-4:R34"
     },
     {
       "id": "R35",
@@ -1628,7 +1667,7 @@
       "group": "keyboard",
       "active": true,
       "kind": "check-direction",
-      "seedKey": "catalog-3:R35"
+      "seedKey": "catalog-4:R35"
     },
     {
       "id": "R36",
@@ -1641,7 +1680,7 @@
       "group": "keyboard",
       "active": true,
       "kind": "check-direction",
-      "seedKey": "catalog-3:R36"
+      "seedKey": "catalog-4:R36"
     },
     {
       "id": "R37",
@@ -1654,7 +1693,7 @@
       "group": "keyboard",
       "active": true,
       "kind": "check-direction",
-      "seedKey": "catalog-3:R37"
+      "seedKey": "catalog-4:R37"
     },
     {
       "id": "R38",
@@ -1666,7 +1705,7 @@
       "group": "keyboard",
       "active": true,
       "kind": "check-direction",
-      "seedKey": "catalog-3:R38"
+      "seedKey": "catalog-4:R38"
     },
     {
       "id": "R39",
@@ -1679,7 +1718,7 @@
       "group": "keyboard",
       "active": true,
       "kind": "check-direction",
-      "seedKey": "catalog-3:R39"
+      "seedKey": "catalog-4:R39"
     },
     {
       "id": "R40",
@@ -1692,7 +1731,7 @@
       "group": "bluetooth",
       "active": true,
       "kind": "check-direction",
-      "seedKey": "catalog-3:R40"
+      "seedKey": "catalog-4:R40"
     },
     {
       "id": "R41",
@@ -1705,7 +1744,7 @@
       "group": "bluetooth",
       "active": true,
       "kind": "check-direction",
-      "seedKey": "catalog-3:R41"
+      "seedKey": "catalog-4:R41"
     },
     {
       "id": "R42",
@@ -1718,7 +1757,7 @@
       "group": "bluetooth",
       "active": true,
       "kind": "check-direction",
-      "seedKey": "catalog-3:R42"
+      "seedKey": "catalog-4:R42"
     },
     {
       "id": "R43",
@@ -1731,7 +1770,7 @@
       "group": "bluetooth",
       "active": true,
       "kind": "check-direction",
-      "seedKey": "catalog-3:R43"
+      "seedKey": "catalog-4:R43"
     },
     {
       "id": "R44",
@@ -1744,7 +1783,7 @@
       "group": "bluetooth",
       "active": true,
       "kind": "check-direction",
-      "seedKey": "catalog-3:R44"
+      "seedKey": "catalog-4:R44"
     },
     {
       "id": "R45",
@@ -1757,7 +1796,7 @@
       "group": "storage",
       "active": true,
       "kind": "check-direction",
-      "seedKey": "catalog-3:R45"
+      "seedKey": "catalog-4:R45"
     },
     {
       "id": "R46",
@@ -1770,7 +1809,7 @@
       "group": "storage",
       "active": true,
       "kind": "check-direction",
-      "seedKey": "catalog-3:R46"
+      "seedKey": "catalog-4:R46"
     },
     {
       "id": "R47",
@@ -1783,7 +1822,7 @@
       "group": "storage",
       "active": true,
       "kind": "check-direction",
-      "seedKey": "catalog-3:R47"
+      "seedKey": "catalog-4:R47"
     },
     {
       "id": "R48",
@@ -1795,7 +1834,7 @@
       "group": "storage",
       "active": true,
       "kind": "check-direction",
-      "seedKey": "catalog-3:R48"
+      "seedKey": "catalog-4:R48"
     },
     {
       "id": "R49",
@@ -1808,7 +1847,7 @@
       "group": "storage",
       "active": true,
       "kind": "check-direction",
-      "seedKey": "catalog-3:R49"
+      "seedKey": "catalog-4:R49"
     },
     {
       "id": "R50",
@@ -1821,7 +1860,7 @@
       "group": "startup",
       "active": true,
       "kind": "check-direction",
-      "seedKey": "catalog-3:R50"
+      "seedKey": "catalog-4:R50"
     },
     {
       "id": "R51",
@@ -1834,7 +1873,7 @@
       "group": "startup",
       "active": true,
       "kind": "check-direction",
-      "seedKey": "catalog-3:R51"
+      "seedKey": "catalog-4:R51"
     },
     {
       "id": "R52",
@@ -1847,7 +1886,7 @@
       "group": "startup",
       "active": true,
       "kind": "check-direction",
-      "seedKey": "catalog-3:R52"
+      "seedKey": "catalog-4:R52"
     },
     {
       "id": "R53",
@@ -1859,7 +1898,7 @@
       "group": "startup",
       "active": true,
       "kind": "check-direction",
-      "seedKey": "catalog-3:R53"
+      "seedKey": "catalog-4:R53"
     },
     {
       "id": "R54",
@@ -1872,7 +1911,7 @@
       "group": "startup",
       "active": true,
       "kind": "check-direction",
-      "seedKey": "catalog-3:R54"
+      "seedKey": "catalog-4:R54"
     },
     {
       "id": "R55",
@@ -1885,7 +1924,7 @@
       "group": "camera",
       "active": true,
       "kind": "check-direction",
-      "seedKey": "catalog-3:R55"
+      "seedKey": "catalog-4:R55"
     },
     {
       "id": "R56",
@@ -1898,7 +1937,7 @@
       "group": "camera",
       "active": true,
       "kind": "check-direction",
-      "seedKey": "catalog-3:R56"
+      "seedKey": "catalog-4:R56"
     },
     {
       "id": "R57",
@@ -1912,7 +1951,7 @@
       "group": "camera",
       "active": true,
       "kind": "check-direction",
-      "seedKey": "catalog-3:R57"
+      "seedKey": "catalog-4:R57"
     },
     {
       "id": "R58",
@@ -1925,7 +1964,7 @@
       "group": "camera",
       "active": true,
       "kind": "check-direction",
-      "seedKey": "catalog-3:R58"
+      "seedKey": "catalog-4:R58"
     },
     {
       "id": "R59",
@@ -1938,7 +1977,7 @@
       "group": "camera",
       "active": true,
       "kind": "check-direction",
-      "seedKey": "catalog-3:R59"
+      "seedKey": "catalog-4:R59"
     },
     {
       "id": "R60",
@@ -1951,7 +1990,7 @@
       "group": "printer",
       "active": true,
       "kind": "check-direction",
-      "seedKey": "catalog-3:R60"
+      "seedKey": "catalog-4:R60"
     },
     {
       "id": "R61",
@@ -1964,7 +2003,7 @@
       "group": "printer",
       "active": true,
       "kind": "check-direction",
-      "seedKey": "catalog-3:R61"
+      "seedKey": "catalog-4:R61"
     },
     {
       "id": "R62",
@@ -1977,7 +2016,7 @@
       "group": "printer",
       "active": true,
       "kind": "check-direction",
-      "seedKey": "catalog-3:R62"
+      "seedKey": "catalog-4:R62"
     },
     {
       "id": "R63",
@@ -1990,7 +2029,7 @@
       "group": "printer",
       "active": true,
       "kind": "check-direction",
-      "seedKey": "catalog-3:R63"
+      "seedKey": "catalog-4:R63"
     },
     {
       "id": "R64",
@@ -2003,7 +2042,59 @@
       "group": "printer",
       "active": true,
       "kind": "check-direction",
-      "seedKey": "catalog-3:R64"
+      "seedKey": "catalog-4:R64"
+    },
+    {
+      "id": "R65",
+      "conditions": [
+        "I",
+        "PW6"
+      ],
+      "conclusion": "Q_PW3",
+      "name": "Đối chiếu pin với nguồn điện ngoài",
+      "group": "power",
+      "active": true,
+      "kind": "check-direction",
+      "seedKey": "catalog-4:R65"
+    },
+    {
+      "id": "R66",
+      "conditions": [
+        "PW6",
+        "BA5"
+      ],
+      "conclusion": "Q_BA3",
+      "name": "Kiểm tra sức khỏe pin và mức dùng năng lượng",
+      "group": "battery",
+      "active": true,
+      "kind": "check-direction",
+      "seedKey": "catalog-4:R66"
+    },
+    {
+      "id": "R67",
+      "conditions": [
+        "SU1",
+        "PW7"
+      ],
+      "conclusion": "Q_SU1",
+      "name": "Ghi nhận mã lỗi và thời điểm khởi động",
+      "group": "startup",
+      "active": true,
+      "kind": "check-direction",
+      "seedKey": "catalog-4:R67"
+    },
+    {
+      "id": "R68",
+      "conditions": [
+        "AU6",
+        "AU8"
+      ],
+      "conclusion": "Q_AU4",
+      "name": "Kiểm tra quyền và thiết bị thu micro",
+      "group": "audio",
+      "active": true,
+      "kind": "check-direction",
+      "seedKey": "catalog-4:R68"
     }
   ],
   "groups": [
@@ -2036,7 +2127,6 @@
       "guide": "power-check",
       "questions": [
         "A",
-        "G",
         "I",
         "PW1",
         "PW2",
@@ -2866,7 +2956,7 @@
   "faqs": [
     [
       "Tôi không biết câu trả lời thì sao?",
-      "Chọn “Chưa rõ”. Thông tin chưa quan sát được sẽ được giữ riêng với câu trả lời “Không”."
+      "Bỏ trống câu đó, hoặc bấm lại nút đã chọn để bỏ chọn. Câu bỏ trống được giữ là chưa rõ, khác với câu trả lời “Không”."
     ],
     [
       "SuyLuận có tự quét máy không?",

@@ -57,7 +57,9 @@ def initialize(catalog):
     connection.executescript(SCHEMA)
     for kind in ("propositions", "conclusions"):
         for atom in catalog[kind]:
-            connection.execute("INSERT OR IGNORE INTO atoms(id,kind,body) VALUES(?,?,?)",
+            # catalog.json là nguồn chuẩn: cập nhật mệnh đề cũ khi tri thức được sửa.
+            connection.execute("INSERT INTO atoms(id,kind,body) VALUES(?,?,?) "
+                               "ON CONFLICT(id) DO UPDATE SET kind=excluded.kind, body=excluded.body",
                                (atom["id"], kind, encode(atom)))
     connection.commit()
 

@@ -19,4 +19,22 @@ const covered=new Set(groups.flatMap(g=>g.questions));for(const id of observatio
 for(const g of groups){assert.ok(g.questions.length>=5,g.id);for(const id of g.questions)assert.ok(observations.has(id),`${g.id}: ${id}`);assert.ok(articles.some(a=>a.id===g.guide),`Thiếu bài liên quan: ${g.id}`);}
 for(const a of articles){assert.ok(groupIds.has(a.group),a.id);assert.ok(a.steps.length>=4,a.id);for(const [title,text] of a.steps){assert.ok(title.length>5);assert.ok(text.length>25);}assert.ok(a.source?.url?.startsWith('https://'),`Thiếu nguồn: ${a.id}`);assert.ok(['support.microsoft.com','support.apple.com'].includes(new URL(a.source.url).hostname),a.id);}
 assert.equal(new Set(faqs.map(([q])=>q)).size,faqs.length);
+
+// Bộ khung cố định áp dụng như nhau cho cả 12 nhóm (tests/test_catalog_frame.py kiểm tra lại phía Python).
+const FRAME={checkDirections:4,minQuestions:7,maxQuestions:10,devices:['laptop','desktop'],ruleKinds:['core','check-direction']};
+for(const p of propositions){assert.ok(p.description?.trim(),`K1 thiếu mô tả: ${p.id}`);assert.ok(Array.isArray(p.devices)&&p.devices.length&&p.devices.every(d=>FRAME.devices.includes(d)),`K1 thiếu loại thiết bị: ${p.id}`);}
+for(const r of initialRules){assert.ok(r.name?.trim()&&r.active===true&&FRAME.ruleKinds.includes(r.kind)&&r.seedKey,`K1 luật sai cấu trúc: ${r.id}`);}
+for(const g of groups){
+ const own=conclusions.filter(c=>c.group===g.id),rules=initialRules.filter(r=>r.group===g.id),asked=new Set(g.questions),ownIds=new Set(own.map(c=>c.id));
+ const checks=own.filter(c=>c.id.startsWith('Q_'));
+ assert.equal(checks.length,FRAME.checkDirections,`K2 ${g.id}: cần đúng ${FRAME.checkDirections} hướng kiểm tra`);
+ assert.ok(g.questions.length>=FRAME.minQuestions&&g.questions.length<=FRAME.maxQuestions,`K3 ${g.id}: số câu hỏi ${g.questions.length}`);
+ const usedHere=new Set(rules.flatMap(r=>r.conditions));
+ for(const id of g.questions)assert.ok(usedHere.has(id),`K3 ${g.id}: câu hỏi ${id} không được luật nào của nhóm sử dụng`);
+ for(const r of rules)for(const id of r.conditions)assert.ok(asked.has(id)||ownIds.has(id),`K4 ${r.id}: điều kiện ${id} không được hỏi trong nhóm ${g.id}`);
+ for(const p of propositions.filter(p=>p.group===g.id))assert.ok(asked.has(p.id),`K4 ${g.id}: nhóm chủ không hỏi ${p.id}`);
+ const reach=new Set(g.questions);let grew=true;while(grew){grew=false;for(const r of rules)if(r.conditions.every(id=>reach.has(id))&&!reach.has(r.conclusion)){reach.add(r.conclusion);grew=true;}}
+ for(const c of own)assert.ok(reach.has(c.id),`K5 ${g.id}: ${c.id} không đạt tới được chỉ từ câu hỏi của nhóm`);
+}
+for(const a of initialRules)for(const b of initialRules)if(a!==b&&a.conclusion===b.conclusion&&a.conditions.every(id=>b.conditions.includes(id))&&a.conditions.length<b.conditions.length)assert.fail(`K6 ${b.id} thừa vì ${a.id} đã bao hàm`);
 console.log(JSON.stringify({groups:groups.length,observations:propositions.length,conclusions:conclusions.length,propositions:atoms.size,rules:initialRules.length,articles:articles.length,faq:faqs.length,validation:'passed'},null,2));

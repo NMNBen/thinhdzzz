@@ -4,6 +4,8 @@
 
 Repo: [abhishek4418-blip/hcg](https://github.com/abhishek4418-blip/hcg).
 
+Tài liệu tổng quan, điều kiện dừng và câu hỏi ôn tập: [TONG_QUAN_DU_AN.md](TONG_QUAN_DU_AN.md).
+
 ## Chạy ứng dụng
 
 Cần **Python 3.11 trở lên**. Không cần Node.js để chạy ứng dụng.
@@ -46,7 +48,22 @@ python -m venv .venv
 
 - **12 nhóm sự cố**: màn hình, nguồn, hiệu năng/nhiệt độ, mạng, pin/sạc, âm thanh, bàn phím/chuột, Bluetooth, lưu trữ, hệ điều hành, camera, máy in.
 - **95 dữ kiện quan sát + 52 mệnh đề kết luận/hướng kiểm tra = 147 mệnh đề**.
-- **64 luật Horn**, 18 bài hướng dẫn và 12 câu hỏi thường gặp.
+- **68 luật Horn** (4 luật lõi R1–R4 + 64 luật hướng kiểm tra), 18 bài hướng dẫn và 12 câu hỏi thường gặp.
+
+### Bộ khung cố định của mỗi nhóm
+
+Cả 12 nhóm tuân theo cùng một khung, được kiểm tra bởi `npm run check` (`scripts/validate-catalog.mjs`) và `tests/test_catalog_frame.py`:
+
+| Mã | Quy tắc |
+|---|---|
+| K1 | Dữ kiện có `title`, `description`, `group`, `devices`; luật có `name`, `kind` (`core`/`check-direction`), `seedKey`. |
+| K2 | Mỗi nhóm có đúng 4 hướng kiểm tra `Q_<nhóm>1–4` (nhóm minh họa có thêm D, F, L, M). |
+| K3 | 7–10 câu hỏi mỗi nhóm; mọi câu hỏi đều được ít nhất một luật của nhóm sử dụng. |
+| K4 | Điều kiện của luật chỉ gồm câu hỏi hoặc kết luận của chính nhóm, nên luật nào cũng kích hoạt được từ bốn bước kiểm tra. |
+| K5 | Mọi kết luận của nhóm suy ra được chỉ từ câu hỏi của nhóm. |
+| K6 | Không có luật thừa (bị luật khác cùng kết luận bao hàm). |
+
+Kịch bản test cố định chạy cho từng nhóm: toàn bộ **Có** → ra đủ kết luận của nhóm; toàn bộ **Không** → không suy ra gì; toàn bộ **Chưa rõ** → suy diễn lùi báo dữ kiện còn thiếu; mỗi luật kích hoạt được với dữ kiện tối thiểu và suy diễn tiến/lùi cho cùng kết quả.
 - Các luật là tri thức hỗ trợ khoanh vùng/hướng kiểm tra, không khẳng định chắc chắn linh kiện đã hỏng.
 
 Ví dụ:
@@ -63,7 +80,7 @@ R2: D ∧ E → F
 
 Nhập A, B, C, E = Có, suy diễn tiến áp dụng R1 rồi R2 để suy ra D, F. Chọn suy diễn lùi với mục tiêu F nhưng chưa biết E, hệ thống chỉ ra E còn thiếu. Bổ sung E = Có sẽ chứng minh được F.
 
-**Có = true; Không = false; Chưa rõ = null/không có dữ kiện.** Điều kiện `¬A` chỉ thỏa khi A được xác nhận sai. Không tự đảo `A → B` thành `B → A`; không coi việc chưa chứng minh được B là chứng minh `¬B`.
+**Có = true; Không = false; bỏ trống (chưa rõ) = null/không có dữ kiện.** Mỗi câu chỉ có hai nút Có/Không; bấm lại nút đang chọn để trở về chưa rõ. Điều kiện `¬A` chỉ thỏa khi A được xác nhận sai. Không tự đảo `A → B` thành `B → A`; không coi việc chưa chứng minh được B là chứng minh `¬B`.
 
 Luật bị tắt không được sử dụng. Suy diễn tiến chỉ kích hoạt mỗi luật một lần; suy diễn lùi phát hiện chu kỳ và có giới hạn nhánh để tránh chạy vô hạn.
 
@@ -95,6 +112,8 @@ dist/
   product.css                Thiết kế và responsive
   data.js                    Nguồn mệnh đề và luật
   catalog.js                 Nhóm, hướng dẫn, FAQ và nguồn tham khảo
+samples/
+  ho-so-mau.json             5 hồ sơ mẫu để nhập qua Cài đặt → Nhập dữ liệu (xem samples/README.md)
 scripts/
   export-knowledge.mjs        Xuất dữ liệu nguồn sang JSON cho Python
   validate-catalog.mjs       Kiểm tra toàn vẹn và đồng nhất dữ liệu
@@ -102,6 +121,7 @@ scripts/
 tests/
   test_inference.py          Các tình huống logic và đối chiếu hai thuật toán
   test_api.py                Lưu trữ, API, phân tách phiên, nhập/xuất và validation
+  test_catalog_frame.py      Bộ khung cố định K1–K6 và kịch bản test chung cho 12 nhóm
 ```
 
 ## API chính

@@ -1,7 +1,7 @@
 // Nội dung độc lập với thuật toán suy diễn; không chứa người dùng hay lịch sử giả.
 export const groups = [
  {id:'display',name:'Màn hình & hiển thị',desc:'Màn hình đen, nhấp nháy, sai màu',icon:'monitor',tone:'purple',guide:'screen',questions:['A','B','C','E','DS1','DS2','DS3','DS4','DS5','DS6']},
- {id:'power',name:'Nguồn & khởi động',desc:'Không lên nguồn, đèn nháy, tự tắt',icon:'power',tone:'orange',guide:'power-check',questions:['A','G','I','PW1','PW2','PW3','PW4','PW5','PW6','PW7']},
+ {id:'power',name:'Nguồn & khởi động',desc:'Không lên nguồn, đèn nháy, tự tắt',icon:'power',tone:'orange',guide:'power-check',questions:['A','I','PW1','PW2','PW3','PW4','PW5','PW6','PW7']},
  {id:'performance',name:'Nhiệt độ & hiệu năng',desc:'Máy nóng, giật chậm, quạt chạy nhiều',icon:'thermometer',tone:'rose',guide:'hot',questions:['H','G','I','PF1','PF2','PF3','PF4','PF5','PF6','PF7']},
  {id:'network',name:'Wi-Fi & Internet',desc:'Mất mạng, sóng yếu, không có Internet',icon:'wifi',tone:'blue',guide:'wifi',questions:['J','K','NW1','NW2','NW3','NW4','NW5','NW6','NW7']},
  {id:'battery',name:'Pin & sạc',desc:'Không nhận sạc, tụt pin, pin cần bảo dưỡng',icon:'battery',tone:'mint',guide:'charging',devices:['laptop'],questions:['PW6','BA1','BA2','BA3','BA4','BA5','BA6','BA7','BA8']},
@@ -142,7 +142,7 @@ const articleRows = [
 export const articles=articleRows.map(([id,group,tag,title,desc,icon,tone,platform,level,steps])=>({id,group,tag,title,desc,icon,tone,platform,level,steps,time:`${Math.max(2,Math.ceil(steps.map(s=>s.join(' ')).join(' ').split(/\s+/).length/130))} phút đọc`,source:id==='battery-life'?sources.batteryCare:sources[group],reviewed:'2026-12-04'}));
 
 export const faqs=[
- ['Tôi không biết câu trả lời thì sao?','Chọn “Chưa rõ”. Thông tin chưa quan sát được sẽ được giữ riêng với câu trả lời “Không”.'],
+ ['Tôi không biết câu trả lời thì sao?','Bỏ trống câu đó, hoặc bấm lại nút đã chọn để bỏ chọn. Câu bỏ trống được giữ là chưa rõ, khác với câu trả lời “Không”.'],
  ['SuyLuận có tự quét máy không?','Không. Bạn cung cấp thông tin quan sát được; ứng dụng không tự đọc tệp hay quét phần cứng.'],
  ['Tôi có thể kiểm tra máy tính để bàn không?','Có. Chọn loại máy ở bước đầu. Các dấu hiệu chỉ dành cho laptop sẽ được ẩn.'],
  ['Máy gặp nhiều vấn đề cùng lúc thì chọn gì?','Bắt đầu với vấn đề ảnh hưởng nhiều nhất. Sau đó tạo thêm hồ sơ cho nhóm sự cố khác.'],

@@ -25,12 +25,33 @@ class ApiTests(unittest.TestCase):
 
     def test_catalog_and_private_static_paths(self):
         self.assertEqual(len(self.initial["propositions"]), 95)
-        self.assertEqual(len(self.initial["rules"]), 64)
+        self.assertEqual(len(self.initial["rules"]), 68)
         for asset in ("/", "/product.js"):
             with self.client.get(asset) as response:
                 self.assertEqual(response.status_code, 200)
         for path in ("/instance/secret.key", "/instance/suyluan.sqlite3", "/../app.py", "/requirements.txt"):
             self.assertEqual(self.client.get(path).status_code, 404)
+
+    def test_restart_refreshes_stale_catalog_atoms(self):
+        import sqlite3
+        connection = sqlite3.connect(self.config["DATABASE"])
+        with connection:
+            connection.execute("UPDATE atoms SET body=? WHERE id='G'", (json.dumps({"id": "G", "title": "cũ", "group": "power"}),))
+        connection.close()
+        fresh = create_app(self.config).test_client().get("/api/bootstrap").json
+        atom = next(p for p in fresh["propositions"] if p["id"] == "G")
+        self.assertEqual((atom["group"], atom["devices"]), ("performance", ["laptop", "desktop"]))
+
+    def test_sample_profiles_import_and_reanalyze(self):
+        sample = json.loads((Path(__file__).resolve().parent.parent / "samples" / "ho-so-mau.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(sample["sessions"]), 5)
+        state = self.write("import", sample).json
+        self.assertEqual({s["id"] for s in state["sessions"]}, {s["id"] for s in sample["sessions"]})
+        self.assertTrue(all(s["status"] == "imported" and s["analysis"] is None for s in state["sessions"]))
+        for item in sample["sessions"]:
+            with self.subTest(session=item["id"]):
+                result = self.write("analyze", {k: item[k] for k in ("type", "group", "mode", "goal", "facts")}).json
+                self.assertEqual([c["id"] for c in result["conclusions"]], item["expected"])
 
     def test_csrf_and_cross_origin(self):
         self.assertEqual(self.client.post("/api/profile", json={}).status_code, 403)
