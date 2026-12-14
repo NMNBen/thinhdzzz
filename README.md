@@ -60,8 +60,9 @@ Cả 12 nhóm tuân theo cùng một khung, được kiểm tra bởi `npm run c
 | K2 | Mỗi nhóm có đúng 4 hướng kiểm tra `Q_<nhóm>1–4` (nhóm minh họa có thêm D, F, L, M). |
 | K3 | 7–10 câu hỏi mỗi nhóm; mọi câu hỏi đều được ít nhất một luật của nhóm sử dụng. |
 | K4 | Điều kiện của luật chỉ gồm câu hỏi hoặc kết luận của chính nhóm, nên luật nào cũng kích hoạt được từ bốn bước kiểm tra. |
-| K5 | Mọi kết luận của nhóm suy ra được chỉ từ câu hỏi của nhóm. |
+| K5 | Mọi kết luận của nhóm suy ra được chỉ từ câu hỏi của nhóm, xét riêng laptop và desktop (kết luận có trường `devices`). |
 | K6 | Không có luật thừa (bị luật khác cùng kết luận bao hàm). |
+| K7 | Các cặp dấu hiệu trái nghĩa (`exclusions`) hợp lệ; cùng trả lời Có thì hệ thống cảnh báo, không chặn. |
 
 Kịch bản test cố định chạy cho từng nhóm: toàn bộ **Có** → ra đủ kết luận của nhóm; toàn bộ **Không** → không suy ra gì; toàn bộ **Chưa rõ** → suy diễn lùi báo dữ kiện còn thiếu; mỗi luật kích hoạt được với dữ kiện tối thiểu và suy diễn tiến/lùi cho cùng kết quả.
 - Các luật là tri thức hỗ trợ khoanh vùng/hướng kiểm tra, không khẳng định chắc chắn linh kiện đã hỏng.
@@ -121,7 +122,7 @@ scripts/
 tests/
   test_inference.py          Các tình huống logic và đối chiếu hai thuật toán
   test_api.py                Lưu trữ, API, phân tách phiên, nhập/xuất và validation
-  test_catalog_frame.py      Bộ khung cố định K1–K6 và kịch bản test chung cho 12 nhóm
+  test_catalog_frame.py      Bộ khung cố định K1–K7 và kịch bản test chung cho 12 nhóm
 ```
 
 ## API chính
@@ -134,6 +135,7 @@ tests/
 | `PATCH /api/sessions/<id>` | Ẩn/khôi phục |
 | `POST /api/devices`, `PUT/DELETE /api/devices/<id>` | Quản lý thiết bị |
 | `POST /api/rules`, `PUT/PATCH/DELETE /api/rules/<id>` | Quản lý luật |
+| `POST /api/rules/reset` | Khôi phục tập luật mặc định cho không gian hiện tại |
 | `PUT /api/profile`, `PUT /api/draft` | Lưu hồ sơ và bản nháp |
 | `GET /api/export`, `POST /api/import` | Sao lưu và nhập JSON |
 

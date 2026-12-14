@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
-import { propositions, conclusions, initialRules } from '../dist/data.js';
+import { propositions, conclusions, initialRules, exclusions } from '../dist/data.js';
 import { groups, articles, faqs } from '../dist/catalog.js';
 import { readFile } from 'node:fs/promises';
 const pythonSeed = JSON.parse(await readFile(new URL('../knowledge/catalog.json',import.meta.url),'utf8'));
-assert.deepEqual(pythonSeed,{version:1,propositions,conclusions,rules:initialRules,groups,articles,faqs},'Chạy npm run export-knowledge để cập nhật dữ liệu Python.');
+assert.deepEqual(pythonSeed,{version:1,propositions,conclusions,rules:initialRules,exclusions,groups,articles,faqs},'Chạy npm run export-knowledge để cập nhật dữ liệu Python.');
 const unique=(rows,label)=>assert.equal(new Set(rows.map(x=>x.id)).size,rows.length,`Trùng mã ${label}`);
 unique([...propositions,...conclusions],'mệnh đề');unique(initialRules,'luật');unique(groups,'nhóm');unique(articles,'bài viết');
 const atoms=new Set([...propositions,...conclusions].map(p=>p.id));
@@ -20,9 +20,11 @@ for(const g of groups){assert.ok(g.questions.length>=5,g.id);for(const id of g.q
 for(const a of articles){assert.ok(groupIds.has(a.group),a.id);assert.ok(a.steps.length>=4,a.id);for(const [title,text] of a.steps){assert.ok(title.length>5);assert.ok(text.length>25);}assert.ok(a.source?.url?.startsWith('https://'),`Thiếu nguồn: ${a.id}`);assert.ok(['support.microsoft.com','support.apple.com'].includes(new URL(a.source.url).hostname),a.id);}
 assert.equal(new Set(faqs.map(([q])=>q)).size,faqs.length);
 
+const atomById=Object.fromEntries([...propositions,...conclusions].map(p=>[p.id,p]));
 // Bộ khung cố định áp dụng như nhau cho cả 12 nhóm (tests/test_catalog_frame.py kiểm tra lại phía Python).
 const FRAME={checkDirections:4,minQuestions:7,maxQuestions:10,devices:['laptop','desktop'],ruleKinds:['core','check-direction']};
 for(const p of propositions){assert.ok(p.description?.trim(),`K1 thiếu mô tả: ${p.id}`);assert.ok(Array.isArray(p.devices)&&p.devices.length&&p.devices.every(d=>FRAME.devices.includes(d)),`K1 thiếu loại thiết bị: ${p.id}`);}
+for(const c of conclusions)assert.ok(Array.isArray(c.devices)&&c.devices.length&&c.devices.every(d=>FRAME.devices.includes(d)),`K1 kết luận thiếu loại thiết bị: ${c.id}`);
 for(const r of initialRules){assert.ok(r.name?.trim()&&r.active===true&&FRAME.ruleKinds.includes(r.kind)&&r.seedKey,`K1 luật sai cấu trúc: ${r.id}`);}
 for(const g of groups){
  const own=conclusions.filter(c=>c.group===g.id),rules=initialRules.filter(r=>r.group===g.id),asked=new Set(g.questions),ownIds=new Set(own.map(c=>c.id));
@@ -33,8 +35,19 @@ for(const g of groups){
  for(const id of g.questions)assert.ok(usedHere.has(id),`K3 ${g.id}: câu hỏi ${id} không được luật nào của nhóm sử dụng`);
  for(const r of rules)for(const id of r.conditions)assert.ok(asked.has(id)||ownIds.has(id),`K4 ${r.id}: điều kiện ${id} không được hỏi trong nhóm ${g.id}`);
  for(const p of propositions.filter(p=>p.group===g.id))assert.ok(asked.has(p.id),`K4 ${g.id}: nhóm chủ không hỏi ${p.id}`);
- const reach=new Set(g.questions);let grew=true;while(grew){grew=false;for(const r of rules)if(r.conditions.every(id=>reach.has(id))&&!reach.has(r.conclusion)){reach.add(r.conclusion);grew=true;}}
- for(const c of own)assert.ok(reach.has(c.id),`K5 ${g.id}: ${c.id} không đạt tới được chỉ từ câu hỏi của nhóm`);
+ // K5 xét riêng từng loại máy: kết luận được phép chọn trên loại máy đó phải suy ra được từ câu hỏi hiển thị cho loại máy đó.
+ for(const device of g.devices||FRAME.devices){
+  const fits=id=>(atomById[id]?.devices||FRAME.devices).includes(device);
+  const usable=rules.filter(r=>fits(r.conclusion));
+  const reach=new Set(g.questions.filter(fits));let grew=true;while(grew){grew=false;for(const r of usable)if(r.conditions.every(id=>reach.has(id))&&!reach.has(r.conclusion)){reach.add(r.conclusion);grew=true;}}
+  for(const c of own.filter(c=>fits(c.id)))assert.ok(reach.has(c.id),`K5 ${g.id}/${device}: ${c.id} không đạt tới được từ câu hỏi của nhóm`);
+ }
 }
 for(const a of initialRules)for(const b of initialRules)if(a!==b&&a.conclusion===b.conclusion&&a.conditions.every(id=>b.conditions.includes(id))&&a.conditions.length<b.conditions.length)assert.fail(`K6 ${b.id} thừa vì ${a.id} đã bao hàm`);
+// K7 cặp loại trừ: hai dấu hiệu tồn tại, cùng được hỏi trong một nhóm, và không luật nào đòi cả hai cùng đúng.
+for(const [x,y,message] of exclusions){
+ assert.ok(observations.has(x)&&observations.has(y)&&x!==y&&message?.trim(),`K7 cặp không hợp lệ: ${x}/${y}`);
+ assert.ok(groups.some(g=>g.questions.includes(x)&&g.questions.includes(y)),`K7 ${x}/${y} không cùng nhóm câu hỏi`);
+ for(const r of initialRules)assert.ok(!(r.conditions.includes(x)&&r.conditions.includes(y)),`K7 ${r.id} đòi cả ${x} và ${y}`);
+}
 console.log(JSON.stringify({groups:groups.length,observations:propositions.length,conclusions:conclusions.length,propositions:atoms.size,rules:initialRules.length,articles:articles.length,faq:faqs.length,validation:'passed'},null,2));

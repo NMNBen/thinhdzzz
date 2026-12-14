@@ -4,7 +4,8 @@ K1  Mệnh đề và luật có cấu trúc đồng nhất.
 K2  Mỗi nhóm có đúng 4 hướng kiểm tra Q_*.
 K3  Mỗi câu hỏi của nhóm được ít nhất một luật của nhóm sử dụng.
 K4  Điều kiện của luật nằm trong câu hỏi hoặc kết luận của chính nhóm đó.
-K5  Mọi kết luận của nhóm đạt được chỉ từ câu hỏi của nhóm.
+K5  Mọi kết luận của nhóm đạt được chỉ từ câu hỏi của nhóm, xét riêng laptop và desktop.
+K7  Cặp dấu hiệu trái nghĩa hợp lệ và không luật nào đòi cả hai cùng đúng.
 S1  Trả lời "Có" toàn bộ  -> suy diễn tiến ra mọi kết luận của nhóm.
 S2  Trả lời "Không" toàn bộ -> không suy ra kết luận nào.
 S3  "Chưa rõ" toàn bộ -> suy diễn lùi báo thiếu dữ kiện, chỉ hỏi câu thuộc nhóm.
@@ -48,6 +49,7 @@ class CatalogFrameTests(unittest.TestCase):
             self.assertTrue(p["devices"] and set(p["devices"]) <= {"laptop", "desktop"}, p["id"])
         for c in CATALOG["conclusions"]:
             self.assertTrue(c["title"].strip() and c["group"], c["id"])
+            self.assertTrue(c["devices"] and set(c["devices"]) <= {"laptop", "desktop"}, c["id"])
         for r in RULES:
             self.assertIn(r["kind"], ("core", "check-direction"), r["id"])
             self.assertTrue(r["active"] and r["name"].strip() and r["seedKey"], r["id"])
@@ -65,6 +67,23 @@ class CatalogFrameTests(unittest.TestCase):
                     self.assertTrue(set(r["conditions"]) <= asked | set(outputs), r["id"])
                 closure = forward({q: True for q in asked}, rules)["derived"]
                 self.assertEqual(set(outputs) - set(closure), set(), "K5")
+
+    def test_k5_each_device_reaches_its_conclusions(self):
+        for group in CATALOG["groups"]:
+            for device in group.get("devices", ["laptop", "desktop"]):
+                with self.subTest(group=group["id"], device=device):
+                    fits = lambda item: device in (OBSERVED.get(item) or OUTPUTS[item])["devices"]
+                    rules = [r for r in RULES if fits(r["conclusion"])]
+                    facts = {q: True for q in group["questions"] if fits(q)}
+                    derived = set(forward(facts, rules)["derived"])
+                    wanted = {c["id"] for c in CATALOG["conclusions"] if c["group"] == group["id"] and fits(c["id"])}
+                    self.assertEqual(wanted - derived, set())
+
+    def test_k7_exclusions(self):
+        for x, y, message in CATALOG["exclusions"]:
+            self.assertTrue(x in OBSERVED and y in OBSERVED and message.strip())
+            self.assertTrue(any(x in g["questions"] and y in g["questions"] for g in CATALOG["groups"]))
+            self.assertFalse(any(x in r["conditions"] and y in r["conditions"] for r in RULES))
 
     def test_s1_all_yes_derives_every_conclusion(self):
         for group in CATALOG["groups"]:

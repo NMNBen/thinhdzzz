@@ -91,7 +91,9 @@ class ApiTests(unittest.TestCase):
         self.assertIn("M", result["derived"])
         self.assertNotIn("D", result["derived"])
         self.assertNotIn("F", result["derived"])
-        self.assertEqual(self.write("analyze", {"facts": {}}).json["derived"], [])
+        empty = self.write("analyze", {"facts": {}})
+        self.assertEqual(empty.status_code, 400)
+        self.assertIn("ít nhất một câu", empty.json["error"])
 
     def test_device_crud_and_archive(self):
         device = self.write("devices", {"name": "Laptop cá nhân", "type": "laptop", "os": "Windows 11"}).json
@@ -111,9 +113,9 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(created.status_code, 201, created.json)
         rule_id = created.json["id"]
         self.assertEqual(self.write("rules", new).status_code, 400)
-        result = self.write("analyze", {"facts": {"AU1": True, "AU2": False}}).json
+        result = self.write("analyze", {"group": "audio", "facts": {"AU1": True, "AU2": False}}).json
         self.assertIn("Q_AU1", result["derived"])
-        result = self.write("analyze", {"facts": {"AU1": True, "AU2": None}}).json
+        result = self.write("analyze", {"group": "audio", "facts": {"AU1": True, "AU2": None}}).json
         self.assertNotIn("Q_AU1", result["derived"])
         self.assertEqual(self.write("rules/" + rule_id, method="delete").status_code, 200)
         self.assertNotIn(rule_id, [r["id"] for r in self.client.get("/api/bootstrap").json["rules"]])
@@ -170,8 +172,43 @@ class ApiTests(unittest.TestCase):
     def test_disabled_rules_and_cycle_do_not_hang_api(self):
         for conditions, conclusion in ((["F"], "D"), (["D"], "F")):
             self.assertEqual(self.write("rules", dict(name="Luật vòng lặp", conditions=conditions, conclusion=conclusion, group="display")).status_code, 201)
-        result = self.write("analyze", self.draft(mode="backward", goal="F", facts={})).json
+        result = self.write("analyze", self.draft(mode="backward", goal="F", facts={"A": True})).json
         self.assertEqual(result["status"], "unknown")
+
+
+    def test_desktop_goals_follow_device(self):
+        # Q_PW3 (pin) và Q_KB3 (touchpad) chỉ có nghĩa trên laptop.
+        for group, goal in (("power", "Q_PW3"), ("keyboard", "Q_KB3"), ("display", "D")):
+            response = self.write("analyze", self.draft(type="desktop", group=group, mode="backward", goal=goal, facts={"A": True} if group != "keyboard" else {"KB1": True}))
+            self.assertEqual(response.status_code, 400, goal)
+        laptop = self.write("analyze", self.draft(type="laptop", group="power", mode="backward", goal="Q_PW3", facts={"I": True, "PW6": True})).json
+        self.assertEqual(laptop["status"], "proven")
+
+    def test_facts_and_goal_must_belong_to_selected_group(self):
+        wrong_group = self.write("analyze", self.draft(group="display", facts={"J": True, "K": True}))
+        self.assertEqual(wrong_group.status_code, 400)
+        self.assertIn("J, K", wrong_group.json["error"])
+        wrong_goal = self.write("analyze", self.draft(group="display", mode="backward", goal="Q_PR1", facts={"PR1": True}))
+        self.assertEqual(wrong_goal.status_code, 400)
+        off_tree = self.write("analyze", self.draft(group="power", mode="backward", goal="Q_PW3", facts={"PW1": True}))
+        self.assertEqual(off_tree.status_code, 400)
+
+    def test_contradictory_answers_are_warned_not_blocked(self):
+        result = self.write("analyze", self.draft(group="power", facts={"A": True, "PW4": True, "PW1": True, "PW2": True})).json
+        self.assertEqual(result["warnings"][0]["facts"], ["A", "PW4"])
+        self.assertIn("Q_PW1", result["derived"])
+        self.assertEqual(self.write("analyze", self.draft(facts={"A": True, "B": True})).json["warnings"], [])
+
+    def test_reset_rules_restores_catalog(self):
+        self.write("rules/R1", method="delete")
+        self.write("rules/R2", {"active": False}, method="patch")
+        reset = self.write("rules/reset", {})
+        self.assertEqual(reset.status_code, 200)
+        rules = self.client.get("/api/bootstrap").json["rules"]
+        self.assertEqual(len(rules), 68)
+        self.assertEqual(rules[0]["id"], "R1")
+        self.assertTrue(all(r["active"] for r in rules))
+        self.assertEqual(self.client.post("/api/rules/reset", json={}).status_code, 403)
 
 
 if __name__ == "__main__":

@@ -99,8 +99,9 @@ Mọi nhóm phải thỏa cùng một khung. Khung được kiểm tra tự đ�
 | K2 | Mỗi nhóm có đúng 4 hướng kiểm tra `Q_*` | Nhóm thiếu đầu ra |
 | K3 | Mọi câu hỏi được ít nhất một luật của nhóm dùng | Câu hỏi "chết": trả lời cũng không ảnh hưởng kết quả |
 | K4 | Điều kiện của luật nằm trong câu hỏi hoặc kết luận của chính nhóm | Luật không bao giờ kích hoạt được từ wizard |
-| K5 | Mọi kết luận suy ra được chỉ từ câu hỏi của nhóm | Kết luận không thể đạt tới |
+| K5 | Mọi kết luận suy ra được chỉ từ câu hỏi của nhóm, xét riêng laptop và desktop | Kết luận hiện ra để chọn nhưng không bao giờ chứng minh được |
 | K6 | Không có luật thừa (bị luật khác cùng kết luận bao hàm) | Tri thức trùng lặp |
+| K7 | Cặp dấu hiệu trái nghĩa hợp lệ, không luật nào đòi cả hai cùng đúng | Luật mâu thuẫn, cảnh báo sai |
 
 ---
 
@@ -202,6 +203,8 @@ Hai điểm cần nói rõ khi bảo vệ:
 
 - Wizard có 4 bước; không nhảy tới được bước sau, nhưng quay lại bước trước thì được.
 - Một lần phân tích kết thúc khi có báo cáo. Vòng "bổ sung dữ kiện → phân tích lại" do người dùng quyết định dừng.
+- Phải trả lời ít nhất một câu (Có/Không) mới được phân tích; server chỉ nhận dữ kiện thuộc nhóm đang kiểm tra (hoặc thuộc cây luật của mục tiêu khi suy diễn lùi), và mục tiêu phải thuộc nhóm và hợp với loại máy.
+- Nếu hai câu trả lời trái nghĩa cùng là Có (ví dụ A "có nguồn" và PW4 "không có đèn báo"), hệ thống **cảnh báo** ở bước 4 và trong báo cáo nhưng không chặn, vì người dùng có thể đúng trong tình huống đặc biệt.
 - Kiểm tra đầu vào: dữ kiện chỉ nhận `true`/`false`/`null`; mã phải có trong cơ sở tri thức; dữ kiện phải phù hợp loại máy; mỗi luật có 1–12 điều kiện và không được đồng thời yêu cầu P và ¬P.
 
 ### 5.4. Tính đúng đắn đã được kiểm chứng
@@ -215,7 +218,7 @@ Hai điểm cần nói rõ khi bảo vệ:
 
 | Lệnh | Nội dung |
 |---|---|
-| `python -m unittest discover -s tests -v` | 31 test: logic suy diễn, khung K1–K6, API, phân tách phiên, nhập/xuất, hồ sơ mẫu |
+| `python -m unittest discover -s tests -v` | 37 test: logic suy diễn, khung K1–K7, API, phân tách phiên, nhập/xuất, hồ sơ mẫu |
 | `npm run check` | Kiểm tra cú pháp JS, toàn vẹn tri thức và khung cố định |
 
 Kịch bản test cố định chạy cho **từng nhóm**:
@@ -255,19 +258,21 @@ Các thay đổi ngày 14/12/2026:
 - **Cập nhật mệnh đề trong SQLite theo catalog** mỗi lần khởi động (trước đây dữ liệu cũ bị giữ lại).
 - **Hồ sơ nhập vào giữ câu trả lời** khi bấm "Kiểm tra lại".
 - **Thêm 5 hồ sơ mẫu** và test kiểm tra chúng.
+- **Kết luận theo loại máy:** D, F, Q_PW3 (pin), Q_KB3 (touchpad) chỉ dành cho laptop. Trước đây máy để bàn vẫn chọn được Q_PW3, Q_KB3 làm mục tiêu nhưng không bao giờ chứng minh được. K5 giờ kiểm tra riêng từng loại máy.
+- **Cảnh báo câu trả lời trái nghĩa** (K7, 4 cặp), **bắt trả lời ít nhất một câu**, **API lọc dữ kiện và mục tiêu theo nhóm**.
+- **Nút "Khôi phục luật mặc định"** cho không gian làm việc tạo từ phiên bản cũ.
+- Đã bấm thử toàn bộ luồng chính trên trình duyệt Edge (chạy ẩn): 14/14 bước đạt, không có lỗi JavaScript.
 
 ---
 
 ## 8. Hạn chế và hướng phát triển
 
 1. **Chưa có hệ số chắc chắn** (certainty factor) hay xác suất: mọi luật đúng tuyệt đối. Có thể bổ sung CF kiểu MYCIN để xếp hạng hướng kiểm tra.
-2. **Chưa phát hiện câu trả lời mâu thuẫn về nghĩa**, ví dụ A "có nguồn" và PW4 "không có đèn báo" cùng là Có. Cần khai báo các cặp loại trừ nhau.
-3. **Không gian làm việc cũ không tự nhận luật mới:** luật chỉ được nạp khi tạo không gian. Cần thêm chức năng "khôi phục luật mặc định".
-4. **API chưa lọc dữ kiện theo nhóm**, dù giao diện đã lọc.
-5. **Có thể lưu hồ sơ khi chưa trả lời câu nào.**
-6. **Suy diễn lùi chưa ghi nhớ kết quả trung gian** (memoization), nên với tập luật lớn có thể chứng minh lại cùng một mục tiêu nhiều lần. Hiện tại được chặn bằng giới hạn 4096 lượt.
-7. **Chưa có chiến lược giải quyết xung đột** (conflict resolution). Hiện tại chưa cần, vì suy luận đơn điệu và mọi luật đủ điều kiện đều được kích hoạt.
-8. **Chưa có tài khoản đăng nhập và test giao diện trên trình duyệt.**
+2. **Phát hiện mâu thuẫn mới ở mức cảnh báo** với 4 cặp khai báo tay. Có thể mở rộng thành ràng buộc tổng quát (ví dụ `P → ¬Q`) và kiểm tra nhất quán tự động.
+3. **Không gian làm việc cũ không tự nhận luật mới:** người dùng phải bấm "Khôi phục luật mặc định" (thao tác này xóa luật tự thêm). Có thể làm thêm cơ chế nâng cấp chỉ thay luật mặc định dựa vào `seedKey`.
+4. **Suy diễn lùi chưa ghi nhớ kết quả trung gian** (memoization), nên với tập luật lớn có thể chứng minh lại cùng một mục tiêu nhiều lần. Hiện tại được chặn bằng giới hạn 4096 lượt.
+5. **Chưa có chiến lược giải quyết xung đột** (conflict resolution). Hiện tại chưa cần, vì suy luận đơn điệu và mọi luật đủ điều kiện đều được kích hoạt.
+6. **Chưa có tài khoản đăng nhập.** Test giao diện mới chạy thủ công một lần bằng Edge chạy ẩn, chưa nằm trong bộ test tự động.
 
 ---
 
@@ -308,7 +313,7 @@ Mệnh đề trung gian vừa là kết luận của luật này, vừa là đi�
 Chẩn đoán dùng thế giới mở, vì người dùng chưa quan sát không có nghĩa là dấu hiệu không có. Nhờ vậy hệ thống phân biệt được "chưa chứng minh được" với "đã bác bỏ", và biết cần hỏi thêm gì.
 
 **10. Làm sao đảm bảo cơ sở tri thức không có lỗi?**
-Dùng bộ khung K1–K6 (mục 3.5), kiểm tra tự động. Khung đảm bảo không trùng mã, không trùng luật, không có luật thừa, không có câu hỏi "chết", không có kết luận không đạt tới được, và mọi luật đều kích hoạt được từ giao diện. Khung này đã phát hiện lỗi thật ở R3.
+Dùng bộ khung K1–K7 (mục 3.5), kiểm tra tự động. Khung đảm bảo không trùng mã, không trùng luật, không có luật thừa, không có câu hỏi "chết", không có kết luận không đạt tới được, và mọi luật đều kích hoạt được từ giao diện. Khung này đã phát hiện lỗi thật ở R3.
 
 ### C. Suy diễn
 
@@ -387,10 +392,10 @@ Có thể gắn hệ số chắc chắn (CF) cho từng luật, như MYCIN: `CF(
 - Khác: MYCIN dùng hệ số chắc chắn và có hàng trăm luật; SuyLuận dùng logic hai trị với ba trạng thái dữ kiện, có cả suy diễn tiến lẫn lùi, và kết luận chỉ là hướng kiểm tra.
 
 **30. Muốn mở rộng sang lĩnh vực khác thì phải sửa gì?**
-Chỉ thay cơ sở tri thức (`dist/data.js`, `dist/catalog.js`), chạy `npm run export-knowledge` và giữ bộ khung K1–K6. Mô tơ suy diễn không cần sửa: đây chính là lợi ích của việc tách tri thức khỏi điều khiển.
+Chỉ thay cơ sở tri thức (`dist/data.js`, `dist/catalog.js`), chạy `npm run export-knowledge` và giữ bộ khung K1–K7. Mô tơ suy diễn không cần sửa: đây chính là lợi ích của việc tách tri thức khỏi điều khiển.
 
 **31. Điểm yếu lớn nhất của hệ thống?**
-Tri thức phụ thuộc chất lượng luật do người viết. Hệ thống chưa phát hiện câu trả lời mâu thuẫn về nghĩa và chưa có mức độ tin cậy. Xem mục 8.
+Tri thức phụ thuộc chất lượng luật do người viết. Cảnh báo mâu thuẫn mới dựa trên vài cặp khai báo tay, và hệ thống chưa có mức độ tin cậy. Xem mục 8.
 
 ---
 
@@ -399,7 +404,7 @@ Tri thức phụ thuộc chất lượng luật do người viết. Hệ thống
 ```powershell
 python -m pip install -r requirements.txt
 python app.py                              # mở http://127.0.0.1:5000
-python -m unittest discover -s tests -v    # 31 test
+python -m unittest discover -s tests -v    # 37 test
 ```
 
 Gợi ý kịch bản demo trong 5 phút:

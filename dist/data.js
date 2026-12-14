@@ -204,3 +204,15 @@ Object.assign(conclusions.find(c=>c.id==='D'),{group:'display'});
 Object.assign(conclusions.find(c=>c.id==='F'),{group:'display'});
 Object.assign(conclusions.find(c=>c.id==='L'),{group:'performance'});
 Object.assign(conclusions.find(c=>c.id==='M'),{group:'network'});
+
+// Kết luận chỉ có nghĩa trên laptop (màn hình tích hợp, pin, touchpad). Máy để bàn không được chọn các mục tiêu này.
+const laptopOnlyConclusions=['D','F','Q_PW3','Q_KB3'];
+for(const c of conclusions)c.devices=laptopOnlyConclusions.includes(c.id)?['laptop']:['laptop','desktop'];
+
+// Cặp dấu hiệu trái nghĩa: cùng trả lời "Có" thì hệ thống cảnh báo người dùng xem lại (không chặn phân tích).
+export const exclusions = [
+ ['A','PW4','Máy có nguồn điện nhưng lại hoàn toàn không có đèn báo.'],
+ ['B','DS5','Màn hình không hiển thị nhưng desktop lại hiển thị bình thường.'],
+ ['NW1','NW7','Wi-Fi đang tắt nhưng máy lại đang kết nối Wi-Fi.'],
+ ['CA2','CA4','Nắp che camera đang đóng nhưng camera vẫn có hình ở ứng dụng khác.'],
+];

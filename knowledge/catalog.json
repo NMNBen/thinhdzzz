@@ -953,262 +953,466 @@
     {
       "id": "D",
       "title": "Nghi ngờ lỗi ở cụm màn hình tích hợp",
-      "group": "display"
+      "group": "display",
+      "devices": [
+        "laptop"
+      ]
     },
     {
       "id": "F",
       "title": "Nghi ngờ lỗi cáp hoặc đầu nối màn hình",
-      "group": "display"
+      "group": "display",
+      "devices": [
+        "laptop"
+      ]
     },
     {
       "id": "L",
       "title": "Nghi ngờ hệ thống tản nhiệt gặp vấn đề",
-      "group": "performance"
+      "group": "performance",
+      "devices": [
+        "laptop",
+        "desktop"
+      ]
     },
     {
       "id": "M",
       "title": "Nghi ngờ kết nối mạng trên thiết bị",
-      "group": "network"
+      "group": "network",
+      "devices": [
+        "laptop",
+        "desktop"
+      ]
     },
     {
       "id": "Q_DS1",
       "title": "Kiểm tra độ sáng màn hình",
-      "group": "display"
+      "group": "display",
+      "devices": [
+        "laptop",
+        "desktop"
+      ]
     },
     {
       "id": "Q_DS2",
       "title": "Kiểm tra cáp và nguồn tín hiệu màn hình rời",
-      "group": "display"
+      "group": "display",
+      "devices": [
+        "laptop",
+        "desktop"
+      ]
     },
     {
       "id": "Q_DS3",
       "title": "Kiểm tra thiết lập hiển thị trong ứng dụng",
-      "group": "display"
+      "group": "display",
+      "devices": [
+        "laptop",
+        "desktop"
+      ]
     },
     {
       "id": "Q_DS4",
       "title": "Kiểm tra cấu hình và trình điều khiển hình ảnh",
-      "group": "display"
+      "group": "display",
+      "devices": [
+        "laptop",
+        "desktop"
+      ]
     },
     {
       "id": "Q_PW1",
       "title": "Kiểm tra đường cấp điện và bộ sạc",
-      "group": "power"
+      "group": "power",
+      "devices": [
+        "laptop",
+        "desktop"
+      ]
     },
     {
       "id": "Q_PW2",
       "title": "Ngừng dùng bộ sạc có dấu hiệu hư hỏng",
-      "group": "power"
+      "group": "power",
+      "devices": [
+        "laptop",
+        "desktop"
+      ]
     },
     {
       "id": "Q_PW3",
       "title": "Đối chiếu pin với nguồn điện ngoài",
-      "group": "power"
+      "group": "power",
+      "devices": [
+        "laptop"
+      ]
     },
     {
       "id": "Q_PW4",
       "title": "Tra mã đèn hoặc tiếng bíp theo hãng",
-      "group": "power"
+      "group": "power",
+      "devices": [
+        "laptop",
+        "desktop"
+      ]
     },
     {
       "id": "Q_PF1",
       "title": "Kiểm tra tác vụ chiếm tài nguyên CPU",
-      "group": "performance"
+      "group": "performance",
+      "devices": [
+        "laptop",
+        "desktop"
+      ]
     },
     {
       "id": "Q_PF2",
       "title": "Kiểm tra áp lực bộ nhớ và ứng dụng nền",
-      "group": "performance"
+      "group": "performance",
+      "devices": [
+        "laptop",
+        "desktop"
+      ]
     },
     {
       "id": "Q_PF3",
       "title": "Cải thiện điều kiện thông gió",
-      "group": "performance"
+      "group": "performance",
+      "devices": [
+        "laptop",
+        "desktop"
+      ]
     },
     {
       "id": "Q_PF4",
       "title": "Xem lại ứng dụng tự khởi động",
-      "group": "performance"
+      "group": "performance",
+      "devices": [
+        "laptop",
+        "desktop"
+      ]
     },
     {
       "id": "Q_NW1",
       "title": "Kiểm tra công tắc Wi-Fi và chế độ máy bay",
-      "group": "network"
+      "group": "network",
+      "devices": [
+        "laptop",
+        "desktop"
+      ]
     },
     {
       "id": "Q_NW2",
       "title": "Kiểm tra router hoặc kết nối Internet chung",
-      "group": "network"
+      "group": "network",
+      "devices": [
+        "laptop",
+        "desktop"
+      ]
     },
     {
       "id": "Q_NW3",
       "title": "Kiểm tra phạm vi phủ sóng Wi-Fi",
-      "group": "network"
+      "group": "network",
+      "devices": [
+        "laptop",
+        "desktop"
+      ]
     },
     {
       "id": "Q_NW4",
       "title": "Đối chiếu cấu hình mạng trên thiết bị",
-      "group": "network"
+      "group": "network",
+      "devices": [
+        "laptop",
+        "desktop"
+      ]
     },
     {
       "id": "Q_BA1",
       "title": "Đối chiếu bộ sạc và khả năng nhận sạc",
-      "group": "battery"
+      "group": "battery",
+      "devices": [
+        "laptop",
+        "desktop"
+      ]
     },
     {
       "id": "Q_BA2",
       "title": "Kiểm tra giới hạn hoặc tối ưu sạc",
-      "group": "battery"
+      "group": "battery",
+      "devices": [
+        "laptop",
+        "desktop"
+      ]
     },
     {
       "id": "Q_BA3",
       "title": "Kiểm tra sức khỏe pin và mức dùng năng lượng",
-      "group": "battery"
+      "group": "battery",
+      "devices": [
+        "laptop",
+        "desktop"
+      ]
     },
     {
       "id": "Q_BA4",
       "title": "Ngừng sạc và nhờ kiểm tra pin bị phồng",
-      "group": "battery"
+      "group": "battery",
+      "devices": [
+        "laptop",
+        "desktop"
+      ]
     },
     {
       "id": "Q_AU1",
       "title": "Kiểm tra âm lượng và thiết bị phát",
-      "group": "audio"
+      "group": "audio",
+      "devices": [
+        "laptop",
+        "desktop"
+      ]
     },
     {
       "id": "Q_AU2",
       "title": "Kiểm tra âm thanh riêng của ứng dụng",
-      "group": "audio"
+      "group": "audio",
+      "devices": [
+        "laptop",
+        "desktop"
+      ]
     },
     {
       "id": "Q_AU3",
       "title": "Đối chiếu đường phát loa trong và tai nghe",
-      "group": "audio"
+      "group": "audio",
+      "devices": [
+        "laptop",
+        "desktop"
+      ]
     },
     {
       "id": "Q_AU4",
       "title": "Kiểm tra quyền và thiết bị thu micro",
-      "group": "audio"
+      "group": "audio",
+      "devices": [
+        "laptop",
+        "desktop"
+      ]
     },
     {
       "id": "Q_KB1",
       "title": "Đối chiếu bàn phím tích hợp với bàn phím rời",
-      "group": "keyboard"
+      "group": "keyboard",
+      "devices": [
+        "laptop",
+        "desktop"
+      ]
     },
     {
       "id": "Q_KB2",
       "title": "Kiểm tra bố cục bàn phím và bộ gõ",
-      "group": "keyboard"
+      "group": "keyboard",
+      "devices": [
+        "laptop",
+        "desktop"
+      ]
     },
     {
       "id": "Q_KB3",
       "title": "Kiểm tra công tắc touchpad",
-      "group": "keyboard"
+      "group": "keyboard",
+      "devices": [
+        "laptop"
+      ]
     },
     {
       "id": "Q_KB4",
       "title": "Kiểm tra pin và kết nối thiết bị nhập",
-      "group": "keyboard"
+      "group": "keyboard",
+      "devices": [
+        "laptop",
+        "desktop"
+      ]
     },
     {
       "id": "Q_BL1",
       "title": "Kiểm tra công tắc Bluetooth",
-      "group": "bluetooth"
+      "group": "bluetooth",
+      "devices": [
+        "laptop",
+        "desktop"
+      ]
     },
     {
       "id": "Q_BL2",
       "title": "Kiểm tra trạng thái ghép nối phụ kiện",
-      "group": "bluetooth"
+      "group": "bluetooth",
+      "devices": [
+        "laptop",
+        "desktop"
+      ]
     },
     {
       "id": "Q_BL3",
       "title": "Kiểm tra pin và khoảng cách phụ kiện",
-      "group": "bluetooth"
+      "group": "bluetooth",
+      "devices": [
+        "laptop",
+        "desktop"
+      ]
     },
     {
       "id": "Q_BL4",
       "title": "Đối chiếu ghép nối trên máy tính",
-      "group": "bluetooth"
+      "group": "bluetooth",
+      "devices": [
+        "laptop",
+        "desktop"
+      ]
     },
     {
       "id": "Q_ST1",
       "title": "Giải phóng dung lượng sau khi xem lại tệp",
-      "group": "storage"
+      "group": "storage",
+      "devices": [
+        "laptop",
+        "desktop"
+      ]
     },
     {
       "id": "Q_ST2",
       "title": "Đối chiếu cổng và kết nối ổ USB",
-      "group": "storage"
+      "group": "storage",
+      "devices": [
+        "laptop",
+        "desktop"
+      ]
     },
     {
       "id": "Q_ST3",
       "title": "Ưu tiên sao lưu trước khi xử lý lỗi lưu trữ",
-      "group": "storage"
+      "group": "storage",
+      "devices": [
+        "laptop",
+        "desktop"
+      ]
     },
     {
       "id": "Q_ST4",
       "title": "Nhờ hỗ trợ khi lỗi đọc ghi tiếp tục",
-      "group": "storage"
+      "group": "storage",
+      "devices": [
+        "laptop",
+        "desktop"
+      ]
     },
     {
       "id": "Q_SU1",
       "title": "Ghi nhận mã lỗi và thời điểm khởi động",
-      "group": "startup"
+      "group": "startup",
+      "devices": [
+        "laptop",
+        "desktop"
+      ]
     },
     {
       "id": "Q_SU2",
       "title": "Đối chiếu phụ kiện trong quá trình bật máy",
-      "group": "startup"
+      "group": "startup",
+      "devices": [
+        "laptop",
+        "desktop"
+      ]
     },
     {
       "id": "Q_SU3",
       "title": "Chuẩn bị phương án khôi phục phù hợp",
-      "group": "startup"
+      "group": "startup",
+      "devices": [
+        "laptop",
+        "desktop"
+      ]
     },
     {
       "id": "Q_SU4",
       "title": "Tìm khóa BitLocker trong tài khoản của chủ máy",
-      "group": "startup"
+      "group": "startup",
+      "devices": [
+        "laptop",
+        "desktop"
+      ]
     },
     {
       "id": "Q_CA1",
       "title": "Kiểm tra nắp che và camera được chọn",
-      "group": "camera"
+      "group": "camera",
+      "devices": [
+        "laptop",
+        "desktop"
+      ]
     },
     {
       "id": "Q_CA2",
       "title": "Kiểm tra quyền camera của ứng dụng",
-      "group": "camera"
+      "group": "camera",
+      "devices": [
+        "laptop",
+        "desktop"
+      ]
     },
     {
       "id": "Q_CA3",
       "title": "Đối chiếu ứng dụng đang chiếm camera",
-      "group": "camera"
+      "group": "camera",
+      "devices": [
+        "laptop",
+        "desktop"
+      ]
     },
     {
       "id": "Q_CA4",
       "title": "Đối chiếu cổng kết nối camera rời",
-      "group": "camera"
+      "group": "camera",
+      "devices": [
+        "laptop",
+        "desktop"
+      ]
     },
     {
       "id": "Q_PR1",
       "title": "Kiểm tra máy in đích và hàng đợi",
-      "group": "printer"
+      "group": "printer",
+      "devices": [
+        "laptop",
+        "desktop"
+      ]
     },
     {
       "id": "Q_PR2",
       "title": "Kiểm tra kết nối hoặc trạng thái ngoại tuyến",
-      "group": "printer"
+      "group": "printer",
+      "devices": [
+        "laptop",
+        "desktop"
+      ]
     },
     {
       "id": "Q_PR3",
       "title": "Kiểm tra giấy và thông báo trên máy in",
-      "group": "printer"
+      "group": "printer",
+      "devices": [
+        "laptop",
+        "desktop"
+      ]
     },
     {
       "id": "Q_PR4",
       "title": "Đối chiếu cấu hình in trên máy tính",
-      "group": "printer"
+      "group": "printer",
+      "devices": [
+        "laptop",
+        "desktop"
+      ]
     }
   ],
   "rules": [
@@ -2096,6 +2300,28 @@
       "kind": "check-direction",
       "seedKey": "catalog-4:R68"
     }
+  ],
+  "exclusions": [
+    [
+      "A",
+      "PW4",
+      "Máy có nguồn điện nhưng lại hoàn toàn không có đèn báo."
+    ],
+    [
+      "B",
+      "DS5",
+      "Màn hình không hiển thị nhưng desktop lại hiển thị bình thường."
+    ],
+    [
+      "NW1",
+      "NW7",
+      "Wi-Fi đang tắt nhưng máy lại đang kết nối Wi-Fi."
+    ],
+    [
+      "CA2",
+      "CA4",
+      "Nắp che camera đang đóng nhưng camera vẫn có hình ở ứng dụng khác."
+    ]
   ],
   "groups": [
     {

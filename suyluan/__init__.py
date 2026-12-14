@@ -17,6 +17,7 @@ from .database import (close_db, db, document, documents, encode, ensure_workspa
 from .inference import backward, forward, literal
 
 ROOT = Path(__file__).resolve().parent.parent
+BOTH = ("laptop", "desktop")
 
 
 class ValidationError(ValueError):
@@ -57,7 +58,24 @@ def create_app(test_config=None):
     observed = {p["id"]: p for p in catalog["propositions"]}
     outputs = {p["id"]: p for p in catalog["conclusions"]}
     groups = {p["id"]: p for p in catalog["groups"]}
+    exclusions = catalog.get("exclusions", [])
     app.teardown_appcontext(close_db)
+
+    def fits(atom, device_type):
+        return device_type in atom.get("devices", BOTH)
+
+    def leaves(goal, rules):
+        """Dữ kiện quan sát trên cây luật đang bật của mục tiêu (giống danh sách câu hỏi của giao diện)."""
+        found, seen, stack = set(), set(), [goal]
+        while stack:
+            item = stack.pop().removeprefix("¬")
+            if item in seen:
+                continue
+            seen.add(item)
+            if item in observed:
+                found.add(item)
+            stack.extend(c for r in rules if r.get("active", True) and r["conclusion"] == item for c in r["conditions"])
+        return found
     with app.app_context():
         initialize(catalog)
 
@@ -85,7 +103,7 @@ def create_app(test_config=None):
             if answer is not None and type(answer) is not bool:
                 raise ValidationError("Câu trả lời chỉ nhận true, false hoặc null.")
             devices = observed[atom].get("devices", ["laptop", "desktop"])
-            if device_type and (device_type not in devices or (device_type == "desktop" and atom == "E")):
+            if device_type and device_type not in devices:
                 raise ValidationError(f"Dữ kiện {atom} không phù hợp loại thiết bị.")
         return dict(value)
 
@@ -157,19 +175,30 @@ def create_app(test_config=None):
         mode = data.get("mode", "forward")
         if mode not in ("forward", "backward"):
             raise ValidationError("Phương pháp suy diễn không hợp lệ.")
-        rules = [r for r in documents("rules", g.workspace)
-                 if device_type in groups[r["group"]].get("devices", ["laptop", "desktop"])
-                 and not (device_type == "desktop" and r["conclusion"] in ("D", "F"))]
+        selected_group = data.get("group", "display")
+        workspace_rules = documents("rules", g.workspace)
+        rules = [r for r in workspace_rules
+                 if device_type in groups[r["group"]].get("devices", BOTH)
+                 and fits(outputs.get(r["conclusion"].removeprefix("¬"), {}), device_type)]
         goal = data.get("goal", "D")
-        if mode == "backward" and (not isinstance(goal, str) or goal not in outputs):
-            raise ValidationError("Chọn một mệnh đề kết luận làm mục tiêu.")
+        if mode == "backward":
+            if not isinstance(goal, str) or goal not in outputs:
+                raise ValidationError("Chọn một mệnh đề kết luận làm mục tiêu.")
+            if outputs[goal].get("group") != selected_group or not fits(outputs[goal], device_type):
+                raise ValidationError("Mục tiêu không thuộc nhóm hoặc loại thiết bị đang kiểm tra.")
+        # Chỉ nhận dữ kiện mà giao diện thực sự hỏi: câu hỏi của nhóm, hoặc lá trên cây luật của mục tiêu.
+        allowed = set(groups[selected_group]["questions"]) if mode == "forward" else leaves(goal, workspace_rules)
+        outside = sorted(item for item in facts if item not in allowed)
+        if outside:
+            raise ValidationError(f"Dữ kiện không thuộc lần kiểm tra này: {', '.join(outside)}.")
+        if not any(type(value) is bool for value in facts.values()):
+            raise ValidationError("Hãy trả lời ít nhất một câu hỏi (Có hoặc Không) trước khi phân tích.")
         result = backward(facts, rules, goal) if mode == "backward" else forward(facts, rules)
         if mode == "forward":
             result["proofs"] = {item: backward(facts, rules, item)["proof"] for item in result["derived"] if item in outputs}
             missing = set()
-            selected_group = data.get("group", "display")
             for item, output in outputs.items():
-                if output.get("group") == selected_group and item not in result["derived"]:
+                if output.get("group") == selected_group and fits(output, device_type) and item not in result["derived"]:
                     check = backward(facts, rules, item)
                     if check["status"] == "unknown":
                         missing.update(check["missing"])
@@ -177,6 +206,8 @@ def create_app(test_config=None):
         result["conclusions"] = [dict(outputs[item]) for item in result["derived"] if item in outputs]
         result["questions"] = [dict(observed[item.removeprefix("¬")], expected=not item.startswith("¬"))
                                for item in result.get("missing", []) if item.removeprefix("¬") in observed]
+        result["warnings"] = [{"facts": [x, y], "message": message} for x, y, message in exclusions
+                              if facts.get(x) is True and facts.get(y) is True]
         # Snapshots make historical explanations stable after a rule is edited.
         result["atomLabels"] = {item: p["title"] for item, p in atoms.items()}
         result["rulesSnapshot"] = [r for r in rules if any(step["ruleId"] == r["id"] for step in result["trace"])]
@@ -323,6 +354,15 @@ def create_app(test_config=None):
             check_rule_duplicate(value)
             put_document("rules", g.workspace, value)
         return jsonify(value), 201
+
+    @app.post("/api/rules/reset")
+    def rule_reset():
+        # Không gian tạo từ phiên bản cũ giữ tập luật cũ; cho phép người dùng chủ động lấy lại luật mặc định.
+        with db():
+            db().execute("DELETE FROM rules WHERE workspace_id=?", (g.workspace,))
+            for rule in catalog["rules"]:
+                put_document("rules", g.workspace, rule)
+        return jsonify(rules=documents("rules", g.workspace))
 
     @app.route("/api/rules/<rule_id>", methods=["PUT", "PATCH", "DELETE"])
     def rule_change(rule_id):
